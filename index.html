@@ -1651,7 +1651,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.66.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.67.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">тактический шутер · 📹 вид бодикама · большие карты · сдача в плен</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи · сервер</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -6378,7 +6378,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.66.0';
+const APPVER='0.67.0';
 // ===== 0.62.0: большое дополнение — светошумовая и снежки, фото/клип, салют и ёлка, тир, спектатор, голосовое радио, кланы =====
 const MF={flsI:0,flsT:0,shotP:0,treeT:0,treeMats:[],rngPlaced:0,rhOn:false,vtT:0,sqT:0};
 let FWQ=null;const FWP=[];
@@ -6696,7 +6696,7 @@ function glbBoot(){ try{ if(!window.THREE.GLTFLoader||!window.THREE.SkeletonUtil
 glbBoot();
 function spawnGlb(side){ try{ const src=GLBR&&GLBR[side]; if(!src) return null;
   const inst=window.THREE.SkeletonUtils.clone(src.src); const M=src.M; inst.scale.setScalar(M?M.scale:1/src.P.unit); inst.rotation.order='YXZ';
-  const bn={}; inst.traverse(o=>{ if(o.isBone)bn[normBone(o.name)]=o; if(o.isSkinnedMesh){o.castShadow=Q>0;o.receiveShadow=false;o.frustumCulled=false} });
+  const bn={}; inst.traverse(o=>{ if(o.isBone)bn[normBone(o.name)]=o; if(o.isSkinnedMesh){o.castShadow=Q>0;o.receiveShadow=false;o.frustumCulled=true;if(o.geometry&&!o.geometry.userData._ci){o.geometry.userData._ci=1;const _bs=o.geometry.boundingSphere||o.geometry.computeBoundingSphere();if(_bs)_bs.radius=_bs.radius*1.8+.3}} });
   bn.__root=inst;
   const sb=bn['spine2']||bn['spine1']||bn['spine'];
   if(sb&&FLAGMAT[side]){ const pl=new window.THREE.Mesh(new window.THREE.PlaneGeometry(10.5,7),FLAGMAT[side]); if(side==='ru')pl.position.set(0,7,20.6);else pl.position.set(0,4.5,11.8); pl.castShadow=false; sb.add(pl) } // флаг на груди (кости — в сантиметрах)
@@ -7183,8 +7183,11 @@ function terrain(){const n=NX*NZ,Pa=new Float32Array(n*3),Ua=new Float32Array(n*
   const m=fbm(x*.03,z*.03,3,77),road=1-sst(5,16,abs(x));let cr=0;for(let ci=0;ci<crL;ci++){const c=CR[ci],dx=x-c.x,dz=z-c.z,r19=c.r*1.9;if(dx>r19||dx<-r19||dz>r19||dz<-r19)continue;const d2=dx*dx+dz*dz;if(d2<r19*r19)cr=max(cr,1-Math.sqrt(d2)/r19)}
   let r=lerp(.95,1.14,m),g=lerp(1,1.03,m),b=lerp(.9,.76,m);if(MAPD.war){r=g=b=lerp(.92,1.05,m)}else if(MAPD.snow){r=g=b=lerp(.92,1.04,m)}else if(MAPD.city){r=lerp(r,.46,.48);g=lerp(g,.46,.5);b=lerp(b,.5,.46)}else if(MAPD.ind){r=lerp(r,.95,.4);g=lerp(g,.9,.4);b=lerp(b,.85,.4)}r=lerp(r,.86,road*.6);g=lerp(g,.76,road*.6);b=lerp(b,.62,road*.6);const s=1-cr*.72;Ca[k*3]=r*s;Ca[k*3+1]=g*s;Ca[k*3+2]=b*s}
  for(let j=0;j<NZ-1;j++)for(let i=0;i<NX-1;i++){const a=j*NX+i,b=a+1,c=a+NX,d=c+1;idx.push(a,c,b,b,c,d)}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(Pa,3));g.setAttribute('uv',new T.BufferAttribute(Ua,2));g.setAttribute('color',new T.BufferAttribute(Ca,3));g.setIndex(idx);g.computeVertexNormals();
- const m=new T.Mesh(g,MAT.ground);m.receiveShadow=Q>0;sc.add(m);
+ const g0=new T.BufferGeometry();g0.setAttribute('position',new T.BufferAttribute(Pa,3));g0.setAttribute('uv',new T.BufferAttribute(Ua,2));g0.setAttribute('color',new T.BufferAttribute(Ca,3));g0.setIndex(idx);g0.computeVertexNormals();const Na=g0.attributes.normal.array,TC=Math.max(24,Math.round(360/GS));
+ for(let tj=0;tj<NZ-1;tj+=TC)for(let ti=0;ti<NX-1;ti+=TC){const i1=Math.min(NX,ti+TC+1),j1=Math.min(NZ,tj+TC+1),nw=i1-ti,nh=j1-tj,nn=nw*nh,P2=new Float32Array(nn*3),U2=new Float32Array(nn*2),C2=new Float32Array(nn*3),N2=new Float32Array(nn*3),ix=[];
+  for(let j=tj;j<j1;j++)for(let i=ti;i<i1;i++){const ko=j*NX+i,k2=(j-tj)*nw+(i-ti);P2[k2*3]=Pa[ko*3];P2[k2*3+1]=Pa[ko*3+1];P2[k2*3+2]=Pa[ko*3+2];U2[k2*2]=Ua[ko*2];U2[k2*2+1]=Ua[ko*2+1];C2[k2*3]=Ca[ko*3];C2[k2*3+1]=Ca[ko*3+1];C2[k2*3+2]=Ca[ko*3+2];N2[k2*3]=Na[ko*3];N2[k2*3+1]=Na[ko*3+1];N2[k2*3+2]=Na[ko*3+2]}
+  for(let j=0;j<nh-1;j++)for(let i=0;i<nw-1;i++){const a=j*nw+i,b=a+1,c=a+nw,d=c+1;ix.push(a,c,b,b,c,d)}
+  const gt=new T.BufferGeometry();gt.setAttribute('position',new T.BufferAttribute(P2,3));gt.setAttribute('uv',new T.BufferAttribute(U2,2));gt.setAttribute('color',new T.BufferAttribute(C2,3));gt.setAttribute('normal',new T.BufferAttribute(N2,3));gt.setIndex(ix);const mt=new T.Mesh(gt,MAT.ground);mt.receiveShadow=Q>0;sc.add(mt)}
  const rg=new T.PlaneGeometry(10,MAPD.br?1750:2750,4,MAPD.br?512:768);rg.rotateX(-PI/2);const p=rg.attributes.position,uv=rg.attributes.uv;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i)-200;p.setY(i,Hf(x,z)+.05);p.setZ(i,z);uv.setXY(i,(x+5)/10,z/7)}rg.computeVertexNormals();
  const rm=new T.Mesh(rg,MAT.road);rm.receiveShadow=Q>0;rm.renderOrder=1;sc.add(rm);
  CR.forEach(c=>decal(MAT.soot,c.x,c.z,c.r*2.4,rn()*TAU,-1))}
@@ -7890,7 +7893,7 @@ function fpFitHands(){for(const i in FPM){const cf=FPM[i];if(cf.anim!==false)con
  }catch(e){console.warn('fit hands',i,e)}}}
 function fpModels(){ if(!GLBR)return; for(const i in FPM){ const cf=FPM[i], d=GD[i], src=GLBR[cf.k]; if(!d||!src||cf.s==null)continue;
   try{ const mg=new T.Group(); mg.add(src.src); mg.scale.setScalar(cf.s); mg.rotation.y=cf.ry; mg.position.fromArray(cf.t);
-   src.src.traverse(m=>{ if(m.isMesh){ m.frustumCulled=false; m.castShadow=false; m.receiveShadow=false; if(m.material){ m.material.envMapIntensity=.6 } } });
+   src.src.traverse(m=>{ if(m.isMesh){ m.frustumCulled=true; m.castShadow=false; m.receiveShadow=false; if(m.geometry&&!m.geometry.userData._ci){m.geometry.userData._ci=1;const _bs=m.geometry.boundingSphere||m.geometry.computeBoundingSphere();if(_bs)_bs.radius=_bs.radius*1.8+.3} if(m.material){ m.material.envMapIntensity=.6 } } });
    if(cf.rx)mg.rotation.x=cf.rx; if(cf.hip)d.hip=cf.hip.slice(); if(cf.ads)d.ads=cf.ads.slice();
    if(cf.anim===false){ fpHideProc(d,[d.fh,d.ej,d.ra,d.la,d.mag,d.bolt]); for(const c of d.mag.children)c.visible=false; for(const c of d.bolt.children)c.visible=false;
     d.g.add(mg); d.fh.position.fromArray(cf.mz); d.g.updateMatrixWorld(true);
@@ -7950,7 +7953,7 @@ function akStrip(root){const rm=[];root.traverse(o=>{if(o.userData.akAtt)rm.push
 function akAttacher(root,ext){let gun=null;root.traverse(m=>{if(m.isMesh&&/Object_97/.test(m.name))gun=m});if(!gun||!gun.skeleton)return null;const sk=gun.skeleton,jb=sk.bones.map(b=>b.name.replace(/_\d+$/,''));
  return(bn,x,y,z,f)=>{const bi=jb.indexOf(bn);if(bi<0)return null;const w=new T.Group(),gg=new T.Group();w.add(gg);w.userData.akAtt=1;f(gg);
   w.matrixAutoUpdate=false;w.matrix.copy(sk.boneInverses[bi]).multiply(gun.bindMatrix).multiply(new T.Matrix4().compose(V(x,y,z),new T.Quaternion().setFromAxisAngle(V(0,1,0),PI),V(AKU,AKU,AKU)));
-  sk.bones[bi].add(w);gg.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=false}});if(ext)ext.push(gg);return gg}}
+  sk.bones[bi].add(w);gg.traverse(m=>{if(m.isMesh){m.frustumCulled=true;m.castShadow=false;if(m.geometry&&!m.geometry.userData._ci){m.geometry.userData._ci=1;const _bs=m.geometry.boundingSphere||m.geometry.computeBoundingSphere();if(_bs)_bs.radius=_bs.radius*1.8+.3}}});if(ext)ext.push(gg);return gg}}
 // прицельная линия из позы покоя: точка прицела встаёт на ось камеры
 function akAds(d,eye,z){d.g.position.set(0,0,0);d.g.rotation.set(0,0,0);d.g.updateMatrixWorld(true);const q=eye.getWorldPosition(V()).applyMatrix4(new T.Matrix4().copy(d.g.matrixWorld).invert());d.ads=[-q.x,-q.y,z]}
 function akRail(A,z0,len){return A('PBody',0,.255,z0,g=>{const G=MAT.gun,b=new Bld();b.box(.021,.006,len,G,0,.003,-len/2);for(let i=0;i<floor(len/.0135);i++)b.box(.022,.0025,.0055,G,0,.007,-.006-i*.0135);b.to(g);
@@ -7958,7 +7961,7 @@ function akRail(A,z0,len){return A('PBody',0,.255,z0,g=>{const G=MAT.gun,b=new B
 function fpAkVars(){const src=GLBR&&GLBR.fak,SU=window.THREE&&window.THREE.SkeletonUtils,cf=FPM[0];if(!src||!src.src||!src.anims||!SU)return;akStrip(src.src);
  for(const i in AKV){const o=AKV[i],d=GD[i];if(!d)continue;
   try{const r=SU.clone(src.src),mg=new T.Group();mg.add(r);mg.scale.setScalar(cf.s);mg.rotation.y=cf.ry;mg.position.fromArray(cf.t);
-   let gun=null,mag2=null;r.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=false;m.receiveShadow=false;if(/Object_97/.test(m.name))gun=m;else if(/Object_99/.test(m.name))mag2=m}});
+   let gun=null,mag2=null;r.traverse(m=>{if(m.isMesh){m.frustumCulled=true;m.castShadow=false;m.receiveShadow=false;if(m.geometry&&!m.geometry.userData._ci){m.geometry.userData._ci=1;const _bs=m.geometry.boundingSphere||m.geometry.computeBoundingSphere();if(_bs)_bs.radius=_bs.radius*1.8+.3}if(/Object_97/.test(m.name))gun=m;else if(/Object_99/.test(m.name))mag2=m}});
    if(!gun||!gun.skeleton)continue;
    const tint=q=>{q=q.clone();if(o.tint)q.color.multiply(new T.Color(o.tint));if(o.rough!=null)q.roughness=o.rough;q.envMapIntensity=.6;return q};
    gun.material=Array.isArray(gun.material)?gun.material.map(tint):tint(gun.material);if(mag2){mag2.material=Array.isArray(mag2.material)?mag2.material.map(tint):tint(mag2.material);if(o.nomag)mag2.visible=false}
@@ -13207,7 +13210,7 @@ function kGlb(ty,f,BM){const src=GLBR&&GLBR[KGLB[ty]];if(!src||!src.src)return n
    for(let t=0;t<ix.count;t+=3){let z=0;for(let k=0;k<3;k++)z+=v.fromBufferAttribute(p,ix.getX(t+k)).applyMatrix4(m.matrixWorld).z;(z/3<-.006?b:a).push(ix.getX(t),ix.getX(t+1),ix.getX(t+2))}
    g.setIndex(a.concat(b));g.clearGroups();g.addGroup(0,a.length,0);g.addGroup(a.length,b.length,1);
    [].concat(m.material).forEach(q=>{if(q.metalness>.6){q.metalness=.6;q.roughness=max(q.roughness,.38)}})});src.split=1}
- const r=src.src.clone(true);r.traverse(m=>{if(m.isMesh){const m0=Array.isArray(m.material)?m.material[0]:m.material;m.material=[m0,f||ty==1?BM:m0];m.castShadow=false;m.receiveShadow=false;m.frustumCulled=false;m.userData.keepGeo=1;m.userData.glbK=1}});return r}
+ const r=src.src.clone(true);r.traverse(m=>{if(m.isMesh){const m0=Array.isArray(m.material)?m.material[0]:m.material;m.material=[m0,f||ty==1?BM:m0];m.castShadow=false;m.receiveShadow=false;m.frustumCulled=true;if(m.geometry&&!m.geometry.userData._ci){m.geometry.userData._ci=1;const _bs=m.geometry.boundingSphere||m.geometry.computeBoundingSphere();if(_bs)_bs.radius=_bs.radius*1.8+.3}m.userData.keepGeo=1;m.userData.glbK=1}});return r}
 function kUsesClips(gd){return !!(gd&&gd.knife&&!gd.kspin)}
 function kSlash(){const K=KA;K.n++;K.c=K.n%2?'slash1':'slash2';K.t=0;K.bt=0;K.fp=K.lp&&K.lp.clone();K.fq=K.lq&&K.lq.clone()}
 function kDraw(){const K=KA;K.c='draw';K.t=0;K.bt=9}
@@ -13238,7 +13241,7 @@ function kArmsBuild(){const src=GLBR&&GLBR.fak,cf=FPM[0],SU=window.THREE&&window
  const r=SU.clone(src.src),mg=new T.Group();mg.add(r);mg.scale.setScalar(cf.s);mg.rotation.y=cf.ry;mg.position.fromArray(cf.t);
  const root=new T.Group();root.add(mg);root.position.fromArray(cf.hip);
  const c=src.anims.find(a=>a.name.indexOf(cf.clips.shot)>=0);if(c){const mx=new T.AnimationMixer(r);mx.clipAction(c).play();mx.update(0)}
- const B={};r.traverse(o=>{if(o.isBone)B[o.name.replace(/_\d+$/,'')]=o;if(o.isMesh){o.frustumCulled=false;o.castShadow=false;o.receiveShadow=false}});
+ const B={};r.traverse(o=>{if(o.isBone)B[o.name.replace(/_\d+$/,'')]=o;if(o.isMesh){o.frustumCulled=true;o.castShadow=false;o.receiveShadow=false;if(o.geometry&&!o.geometry.userData._ci){o.geometry.userData._ci=1;const _bs=o.geometry.boundingSphere||o.geometry.computeBoundingSphere();if(_bs)_bs.radius=_bs.radius*1.8+.3}}});
  if(!B.UpArm_R||!B.Forearm_R||!B.IK_Hand_Cntrl_R||!B.BoneTwist_01R_end)return null;
  for(const n of['PBody','Pmag','Pmag2','Arm_L','IK_Hand_Cntrl_L'])if(B[n])B[n].scale.setScalar(1e-4);
  root.updateMatrixWorld(true);
