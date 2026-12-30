@@ -1651,7 +1651,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.63.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.63.1</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">тактический шутер · 📹 вид бодикама · большие карты · сдача в плен</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи · сервер</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -1746,7 +1746,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
  <div class="aprof"><div class="aava" id="accAva" role="button" tabindex="0" title="Сменить аватарку" aria-label="Сменить аватарку">🎖</div><div class="awho" id="accWho"></div></div>
  <div id="accStat"></div>
  <div id="accRank"></div>
- <div id="accOwnVer" class="aownv" style="display:none"><b>👑 Подтверди вход владельца</b><small>Введи пароль от своего аккаунта Qweeky (или ключ GitHub) — статус владельца включится сразу, а все кредиты и вещи останутся на месте.</small><div class="arbody"><input id="accOwnKey2" type="password" placeholder="Пароль владельца или github_pat_…" autocomplete="off"><button id="accOwnGo" type="button">ПОДТВЕРДИТЬ</button></div></div>
+ <div id="accOwnVer" class="aownv" style="display:none"><b>👑 Вход владельца</b><small>Введи пароль владельца — статус включится сразу, а все кредиты и вещи останутся на месте.</small><div class="arbody"><input id="accOwnKey2" type="password" placeholder="Пароль владельца" autocomplete="off"><button id="accOwnGo" type="button">ПОДТВЕРДИТЬ</button></div></div>
  <details class="arest"><summary>Код аккаунта — перенос прогресса на другое устройство</summary><div class="arbody col"><textarea id="accCodeOut" readonly></textarea><button id="accCopy" type="button">СКОПИРОВАТЬ КОД</button></div></details>
  <div id="accOk2" class="aok2"></div>
  <button id="accLogoutBtn" class="abtn sec" type="button"><span>ВЫЙТИ ИЗ АККАУНТА</span></button>
@@ -6378,7 +6378,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.63.0';
+const APPVER='0.63.1';
 // ===== 0.62.0: большое дополнение — светошумовая и снежки, фото/клип, салют и ёлка, тир, спектатор, голосовое радио, кланы =====
 const MF={flsI:0,flsT:0,shotP:0,treeT:0,treeMats:[],rngPlaced:0,rhOn:false,vtT:0,sqT:0};
 let FWQ=null;const FWP=[];
@@ -17099,7 +17099,7 @@ function accLive(){
  const lc1=$('accLoginChk');if(lc1)lc1.className='achk'+(l?(accValidLogin(l)&&!accMeta(l)?' ok':' no'):'');
  const st=$('accStr');if(st){const s=passScore(p1);st.dataset.s=s;const sp=st.querySelector('span');if(sp)sp.textContent=p1?['','слабый','средний','хороший','надёжный'][s]:'надёжность пароля'}
  const pc=$('accPass2Chk');if(pc)pc.className='achk'+(p2?(p1===p2?' ok':' no'):'');
- const ow=$('accOwnRow');if(ow)ow.style.display=isOwnerLogin(l)?'block':'none'}
+ const ow=$('accOwnRow');if(ow)ow.style.display='none'}
 function accRegister(){
  const l=String(($('accLoginR')||{}).value||'').trim(),p1=String(($('accPassR')||{}).value||''),mail=String(($('accMail')||{}).value||'').trim();
  if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){accBad('accMail');return accErr('Почта указана неверно')}
@@ -17142,8 +17142,7 @@ function accRegister0(){
  });
  const chk=pre.then(()=>isOwnerLogin(l)?sha256(OWN_SALT+':'+p1).then(oh=>{
   if(oh===OWN_HASH){ownPassMark();return true}
-  if(own)return ownVerify(own);
-  throw new Error('Логин владельца защищён: введи пароль владельца или ключ владельца')
+  throw new Error('Неверный пароль владельца')
  }):Promise.resolve());
  chk.then(()=>passHash(p1,salt)).then(h=>{
   accBusy('accDoReg',0);
@@ -17364,7 +17363,7 @@ function accPaint(){
   accPassShow();
  }
  const op=$('ownPanel');if(op){op.style.display=own?'flex':'none';if(own){ownList();const hasGh=!!ownTok(),ki=$('ownKeyInfo'),fg=$('ownForget'),gb=$('ownGhBox');
-  if(ki)ki.textContent=hasGh?'👑 Владелец · ключ GitHub подключён':'👑 Владелец · вход по паролю (для выдач другим игрокам подключи ключ GitHub ниже)';
+  if(ki)ki.textContent=hasGh?'👑 Владелец · ключ GitHub подключён':'👑 Владелец · вход по паролю выполнен · ключ GitHub нужен только чтобы выдачи и баны доходили до других игроков (подключается ниже один раз)';
   if(fg)fg.style.display=hasGh?'':'none';if(gb)gb.style.display=hasGh?'none':'flex'}}
  const lb=$('accLbl');if(lb)lb.textContent=ACC.on?(ACC.nick+(own?' · ВЛАДЕЛЕЦ':isVip()?' · VIP':'')):(db?'⛔ устройство забанено':'войти или регистрация');
  const ab=$('accBtn');if(ab)ab.classList.toggle('own',own);
@@ -17692,14 +17691,14 @@ function accInit(){
  bind('accDoReg',accRegister);bind('accDoLogin',accLoginGo);bind('accLogoutBtn',()=>accLogout());
  bind('accCopy',accCopyCode);bind('accRestoreGo',accRestore);
  bind('accTabIn',()=>accTab(0));bind('accTabUp',()=>accTab(1));
- bind('accOwnGo',()=>{const k=String(($('accOwnKey2')||{}).value||'').trim();if(!k)return accErr('Введи пароль владельца или ключ GitHub');accBusy('accOwnGo',1);
+ bind('accOwnGo',()=>{const k=String(($('accOwnKey2')||{}).value||'').trim();if(!k)return accErr('Введи пароль владельца');accBusy('accOwnGo',1);
   sha256(OWN_SALT+':'+k).then(oh=>{
    if(oh===OWN_HASH){ownPassMark();
     const list=accList().filter(a=>a&&lcK(a.l)!==lcK(ACC.login||'Qweeky'));
     list.push({l:ACC.login||'Qweeky',n:ACC.nick||'Qweeky_Create',av:ACC.avatar||'⚡',h:OWN_HASH,salt:OWN_SALT,c:ACC.c||Date.now()});
     accListSave(list);
     accBusy('accOwnGo',0);$('accOwnKey2').value='';accPaint();accOk('Готово: ты подтверждён как владелец игры 👑');modPoll(1);return}
-   return ownVerify(k).then(()=>{accBusy('accOwnGo',0);$('accOwnKey2').value='';accPaint();accOk('Готово: ты подтверждён как владелец игры 👑');modPoll(1)})
+   accBusy('accOwnGo',0);return accErr('Неверный пароль владельца')
   }).catch(e=>{accBusy('accOwnGo',0);accErr(e.message)})});
  bind('ownGhSave',()=>{const k=String(($('ownGhIn')||{}).value||'').trim();if(!k)return ownMsg('Вставь ключ GitHub (github_pat_…)','err');
   ownMsg('Проверяю ключ GitHub…','wait');ownVerify(k).then(()=>{$('ownGhIn').value='';accPaint();ownMsg('Ключ GitHub подключён — выдачи и баны работают в облаке','ok');modPoll(1)}).catch(e=>ownMsg(e.message,'err'))});
@@ -17749,7 +17748,8 @@ function accInit(){
 // Читают его все (без ключа), а записывает только владелец — своим GitHub-токеном с правом записи.
 // Внутри: ban{ник/логин:{at,r,d?}}, dban{devId:{at,r,u}}, frz{ник/логин:{until,at,r}}, gift[{id,to,n,at,r}] — кредиты выдаются один раз.
 const OWNER_LOGIN='Qweeky',OWNER_LOGINS=['qweeky','qweeky_create'],MOD_PATH='moderation.json',MOD_CACHE='minifront4Mod',OWN_KEY='minifront4Own',DEVBAN_KEY='minifront4DevBan',DEVID_KEY='minifront4DevId',DEVMAP_KEY='minifront4DevMap';
-const OWN_SALT='a7f39c4e1b820d56e4912c7a8b3f601d',OWN_HASH='79e7ae411f0a04487cfe4fd40b35d18b3f8396e6444bed2fde8b5cb6e797ba51',OWN_PASS_KEY='minifront4OwnPass';
+const OWN_SALT='a7f39c4e1b820d56e4912c7a8b3f601d',OWN_HASH='127f8c6f3ab23f8448e13c8f64e9965d240083206fee9aa1a4c53104c3ca9d62',OWN_PASS_KEY='minifront4OwnPass';
+// 0.63.1: вход владельца — только пароль (1238902011), без кодов и ключей при входе. Ключ GitHub в панели остался необязательным и нужен лишь для выдач/банов другим игрокам.
 const lcK=s=>String(s||'').trim().toLowerCase();
 const isOwnerLogin=l=>OWNER_LOGINS.includes(lcK(l));
 const isOwnerAcct=()=>!!(ACC.on&&(isOwnerLogin(ACC.login)||isOwnerLogin(ACC.nick)));
