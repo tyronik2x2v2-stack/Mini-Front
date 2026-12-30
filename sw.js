@@ -4,8 +4,8 @@
    В кэше лежат только мелкие файлы оболочки; игра всегда берётся из сети, а без сети —
    из кэша, если он есть. */
 // 0.60.2: создание сервера из dashboard — кэш v126.
-const CACHE = 'minifront-v134';
-const OLD = ['minifront-v132','minifront-v131','minifront-v130','minifront-v129','minifront-v128','minifront-v127','minifront-v126','minifront-v125'];
+const CACHE = 'minifront-v135';
+const OLD = ['minifront-v134','minifront-v133','minifront-v132','minifront-v131','minifront-v130','minifront-v129','minifront-v128','minifront-v127'];
 const SMALL = ['./manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const GAME = ['./', './index.html'];
 
