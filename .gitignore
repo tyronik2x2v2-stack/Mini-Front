@@ -11,3 +11,5 @@ cheats/
 dist-yandex/
 
 server/node_modules/
+
+server/data/
