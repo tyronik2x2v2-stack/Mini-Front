@@ -1651,7 +1651,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.65.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.66.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">тактический шутер · 📹 вид бодикама · большие карты · сдача в плен</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи · сервер</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -6378,7 +6378,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.65.0';
+const APPVER='0.66.0';
 // ===== 0.62.0: большое дополнение — светошумовая и снежки, фото/клип, салют и ёлка, тир, спектатор, голосовое радио, кланы =====
 const MF={flsI:0,flsT:0,shotP:0,treeT:0,treeMats:[],rngPlaced:0,rhOn:false,vtT:0,sqT:0};
 let FWQ=null;const FWP=[];
@@ -6845,11 +6845,11 @@ const TEAMC=[0xf2c01a,0x2f6cf0],TEAMN=['жёлтой','синей'];const CFG={v
 try{const s=JSON.parse(localStorage.getItem('minifront4')||'{}');for(const k in CFG)if(typeof s[k]=='number')CFG[k]=s[k]}catch(e){}
 // 0.22.34: «бодикам» (грудь, как в Arma) возвращаем всем: широкий объектив, инерция поворота, тряска при стрельбе
 try{if(localStorage.getItem('minifront4bcRes')!=='1'){CFG.bc=1;try{localStorage.setItem('minifront4',JSON.stringify(CFG))}catch(e){}localStorage.setItem('minifront4bcRes','1')}}catch(e){}
-const saveCfg=()=>{try{localStorage.setItem('minifront4',JSON.stringify(CFG))}catch(e){}};
+const saveCfg=()=>{try{localStorage.setItem('minifront4',JSON.stringify(CFG))}catch(e){}try{mfPush('cfg',JSON.stringify(CFG))}catch(e){}};
 const body=document.body,cv=$('c');if(MOB)body.classList.add('mob');
 let rd,sc,cam,gsc,gcam,sun,hemi,gsun,ghemi,mzL=null,gmzL=null,exL=null,flL=null,sky=null,PO=null,Q=1,TOD,NIGHT=0,PR=1,PRmax=1,ANISO=4,SUND,GUN,TPL={},MARKG;
-let started=0,over=0,alive=0,F=0,jx=0,jy=0,shk=0,fwv=0,msgT=0,msgS='',hm=0,hmK=0,tG=0,dmgV=0,D=null,winT=0,CW=0,WP,fl=0,mobSpr=0,exT=0,flare=null,flareT=25;
-const U={time:{value:0}},TX={},MAT={},K={},EN=[],AL=[],SO=[],BL=[],DR=[],EDR_T=16,FX=[],GRN=[],CAS=[],DEC=[],ZN=[],CR=[],BAGM=[],PICK=[];
+let started=0,over=0,alive=0,F=0,jx=0,jy=0,shk=0,fwv=0,msgT=0,msgS='',hm=0,hmK=0,tG=0,EDR_T=16,dmgV=0,D=null,winT=0,CW=0,WP,fl=0,mobSpr=0,exT=0,flare=null,flareT=25;
+const U={time:{value:0}},TX={},MAT={},K={},EN=[],AL=[],SO=[],BL=[],DR=[],FX=[],GRN=[],CAS=[],DEC=[],ZN=[],CR=[],BAGM=[],PICK=[];
 const P={x:0,z:40,h:0,py:0,hi:{y:0,k:null},vy:0,yaw:0,pit:0,hp:100,sta:100,staD:0,ex:0,mag:30,res:210,rl:0,rlT:1,rlE:0,cd:0,aim:0,aimT:0,cr:0,crT:0,dr:2,gr:4,ewC:0,ewT:0,sprint:0,spT:0,hold:0,holdLock:0,vx:0,vz:0,sw:0,swTo:0,thr:0,thrDone:0,land:0,nv:0,th:0,fl2:0,arm:100,med:2,smk:2,fls:1,snw:0,bleed:0,bleedT:0,healT:0,veh:null,vlook:0,vpit:0,vcam:0,artC:0,shC:0,sq:0,wave:0,waveT:0,supC:0,kills:0,shots:0,hits:0,dry:0,move:0,air:0};
 const GA={fx:0,fy:0,fvx:0,fvy:0,ndx:0,ndy:0,lx:0,ly:0,kz:0,kzv:0,kr:0,krv:0,rp:0,rpv:0,bob:0,brP:0,brA:1,hbA:0,roll:0,step:0,hk:0,hkv:0,ld:0,ldv:0,air:0,st:0,
  iwx:0,iwy:0,irz:0,iry:0,pYaw:null,pPit:null,vyS:0,swAy:0};
@@ -12105,7 +12105,14 @@ let BX0=-255,BX1=255,BZ0=-300,BZ1=170;
 const ECO=(()=>{let e={};try{e=JSON.parse(localStorage.getItem('minifront4S')||'{}')||{}}catch(er){}e.cr=e.cr==null?500:+e.cr||0;e.own=e.own||{};e.eq=Object.assign({wsk:0,knife:0,ksk:0,fit:0},e.eq||{});e.st=Object.assign({m:0,k:0,d:0,w:0,br:0,top:0,hs:0,sh:0,hi:0,kk:0,best:0},e.st||{});e.q=e.q||null;e.day=e.day||'';e.streak=+e.streak||0;return e})();
 ['k0','f0','s0','o0'].forEach(k=>ECO.own[k]=1);
 function ecoStoreBit(){return JSON.stringify(ECO)}
-function ecoSave(){try{localStorage.setItem('minifront4S',ecoStoreBit())}catch(e){}try{secSeal()}catch(e){}}
+function ecoSave(){try{localStorage.setItem('minifront4S',ecoStoreBit())}catch(e){}try{secSeal()}catch(e){}try{mfPush('eco',ecoStoreBit())}catch(e){}}
+const MFST_URL='https://minifront-760t.onrender.com/mfstore';let MFSYNC={};try{MFSYNC=JSON.parse(localStorage.getItem('minifront4Sync')||'{}')||{}}catch(e){}let MFPT={s:'',t:0},mfTm={};
+function mfSid(){try{if(typeof ACC!=='undefined'&&ACC.on&&ACC.login)return'u:'+String(ACC.login).toLowerCase();let pid='';try{pid=localStorage.getItem('minifront4Pid')||''}catch(e){}if(!pid){pid='d'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('minifront4Pid',pid)}catch(e){}}return'd:'+pid}catch(e){return'd:guest'}}
+function mfTok(){try{const s=mfSid();let x='';if(typeof ACC!=='undefined'&&ACC.on&&ACC.login){try{const L=accList();for(let i=0;i<L.length;i++){const a=L[i];if(a&&a.l&&String(a.l).toLowerCase()===String(ACC.login).toLowerCase()){x=a.h||'';break}}}catch(e){}}if(!x)x=localStorage.getItem('minifront4Pid')||'';return sha256sync('mftok:'+s+':'+x)}catch(e){return''}}
+function mfPush(nm,str){try{const k=mfSid()+':'+nm;MFSYNC[k]=Date.now();try{localStorage.setItem('minifront4Sync',JSON.stringify(MFSYNC))}catch(e){}clearTimeout(mfTm[nm]);const tk=mfTok(),tt=MFSYNC[k];mfTm[nm]=setTimeout(()=>{try{httpReq({url:MFST_URL,method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k,tok:tk,d:str,t:tt}),ms:9000})}catch(e){}},700)}catch(e){}}
+function mfPull(){try{const sid=mfSid(),now=Date.now();if(MFPT.s===sid&&now-MFPT.t<60000)return;MFPT={s:sid,t:now};let pend=2,changed=0;const done=()=>{if(--pend>0)return;try{if(changed&&!(typeof started!=='undefined'&&started)&&!sessionStorage.getItem('mfPulled')){sessionStorage.setItem('mfPulled','1');location.reload()}}catch(e){}};for(const nm of['eco','cfg']){const k=sid+':'+nm;httpReq({url:MFST_URL+'?k='+encodeURIComponent(k),ms:9000}).then(r=>{try{if(r.status==200&&!(typeof started!=='undefined'&&started)){const j=JSON.parse(r.text);if(j&&j.d&&+j.t>(MFSYNC[k]||0)){localStorage.setItem(nm=='eco'?'minifront4S':'minifront4',j.d);if(nm=='eco')try{localStorage.removeItem('minifront4Sg')}catch(e){}MFSYNC[k]=+j.t;try{localStorage.setItem('minifront4Sync',JSON.stringify(MFSYNC))}catch(e){}changed=1}}}catch(e){}done()}).catch(()=>done())}}catch(e){}}
+setTimeout(()=>{try{mfPull()}catch(e){}},1500);
+
 // ================= 0.30.0: ПОДПИСЬ ПРОГРЕССА И ЗАЩИТА КРЕДИТОВ =================
 // Игра целиком живёт в браузере, поэтому абсолютной защиты без своего сервера нет — но две
 // вещи реально работают и закрывают 99% «читов из консоли»:
@@ -17046,7 +17053,7 @@ function accList(){let a=[];try{a=JSON.parse(localStorage.getItem(ACC_LIST)||'[]
 function accListSave(a){try{localStorage.setItem(ACC_LIST,JSON.stringify(a))}catch(e){}}
 function accMeta(login){return accList().find(a=>a&&a.l===login)||null}
 function accNow(){try{return JSON.parse(localStorage.getItem(ACC_KEY)||'null')}catch(e){return null}}
-function accSaveNow(){try{if(ACC.on&&ACC.login)localStorage.setItem(ACC_KEY,JSON.stringify({login:ACC.login,nick:ACC.nick,avatar:ACC.avatar,avatarChat:ACC.avatarChat||'',at:Date.now(),d:(typeof DEV!=='undefined'&&DEV.id)||'',exp:Date.now()+ACC_SESS_MS}))}catch(e){}}
+function accSaveNow(){try{if(ACC.on&&ACC.login)localStorage.setItem(ACC_KEY,JSON.stringify({login:ACC.login,nick:ACC.nick,avatar:ACC.avatar,avatarChat:ACC.avatarChat||'',at:Date.now(),d:(typeof DEV!=='undefined'&&DEV.id)||'',exp:Date.now()+ACC_SESS_MS}))}catch(e){}try{mfPull()}catch(e){}}
 // 0.29.0: сессия живёт 120 дней и привязана к устройству — скопированный localStorage не даёт войти под чужим ником
 function accSessCheck(){
  if(!ACC.on)return 0;const cur=accNow();if(!cur)return 0;let why='';
