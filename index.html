@@ -1651,7 +1651,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.64.0</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.65.0</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">тактический шутер · 📹 вид бодикама · большие карты · сдача в плен</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи · сервер</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -6378,7 +6378,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.64.0';
+const APPVER='0.65.0';
 // ===== 0.62.0: большое дополнение — светошумовая и снежки, фото/клип, салют и ёлка, тир, спектатор, голосовое радио, кланы =====
 const MF={flsI:0,flsT:0,shotP:0,treeT:0,treeMats:[],rngPlaced:0,rhOn:false,vtT:0,sqT:0};
 let FWQ=null;const FWP=[];
@@ -6849,7 +6849,7 @@ const saveCfg=()=>{try{localStorage.setItem('minifront4',JSON.stringify(CFG))}ca
 const body=document.body,cv=$('c');if(MOB)body.classList.add('mob');
 let rd,sc,cam,gsc,gcam,sun,hemi,gsun,ghemi,mzL=null,gmzL=null,exL=null,flL=null,sky=null,PO=null,Q=1,TOD,NIGHT=0,PR=1,PRmax=1,ANISO=4,SUND,GUN,TPL={},MARKG;
 let started=0,over=0,alive=0,F=0,jx=0,jy=0,shk=0,fwv=0,msgT=0,msgS='',hm=0,hmK=0,tG=0,dmgV=0,D=null,winT=0,CW=0,WP,fl=0,mobSpr=0,exT=0,flare=null,flareT=25;
-const U={time:{value:0}},TX={},MAT={},K={},EN=[],AL=[],SO=[],BL=[],DR=[],FX=[],GRN=[],CAS=[],DEC=[],ZN=[],CR=[],BAGM=[],PICK=[];
+const U={time:{value:0}},TX={},MAT={},K={},EN=[],AL=[],SO=[],BL=[],DR=[],EDR_T=16,FX=[],GRN=[],CAS=[],DEC=[],ZN=[],CR=[],BAGM=[],PICK=[];
 const P={x:0,z:40,h:0,py:0,hi:{y:0,k:null},vy:0,yaw:0,pit:0,hp:100,sta:100,staD:0,ex:0,mag:30,res:210,rl:0,rlT:1,rlE:0,cd:0,aim:0,aimT:0,cr:0,crT:0,dr:2,gr:4,ewC:0,ewT:0,sprint:0,spT:0,hold:0,holdLock:0,vx:0,vz:0,sw:0,swTo:0,thr:0,thrDone:0,land:0,nv:0,th:0,fl2:0,arm:100,med:2,smk:2,fls:1,snw:0,bleed:0,bleedT:0,healT:0,veh:null,vlook:0,vpit:0,vcam:0,artC:0,shC:0,sq:0,wave:0,waveT:0,supC:0,kills:0,shots:0,hits:0,dry:0,move:0,air:0};
 const GA={fx:0,fy:0,fvx:0,fvy:0,ndx:0,ndy:0,lx:0,ly:0,kz:0,kzv:0,kr:0,krv:0,rp:0,rpv:0,bob:0,brP:0,brA:1,hbA:0,roll:0,step:0,hk:0,hkv:0,ld:0,ldv:0,air:0,st:0,
  iwx:0,iwy:0,irz:0,iry:0,pYaw:null,pPit:null,vyS:0,swAy:0};
@@ -7240,7 +7240,7 @@ function wall(b,ax,off,len,y0,h,th,ops,mat){let s=-len/2;const Pc=(c,w,cy,hh)=>{
  for(const o of ops){const a=o.c-o.w/2,e=o.c+o.w/2;Pc((s+a)/2,a-s,y0+h/2,h);Pc(o.c,o.w,(y0+o.y0)/2,o.y0-y0);Pc(o.c,o.w,(o.y1+y0+h)/2,y0+h-o.y1);opening(b,ax,off,o,th,y0);s=e}Pc((s+len/2)/2,len/2-s,y0+h/2,h)}
 function opening(b,ax,off,o,th,fy){const w=o.w,hh=o.y1-o.y0,cy=(o.y0+o.y1)/2,F=(c,dw,y,dh,mat,dt)=>ax?b.box(dt,dh,dw,mat,off,y,c):b.box(dw,dh,dt,mat,c,y,off),ft=th*.6;
  if(o.y0<=fy+.01){F(o.c,w,cy,hh,MAT.plank,th*.4);F(o.c,w+.1,o.y1+.04,.08,MAT.frame,ft);return}
- F(o.c,w,cy,hh,rn()<.3?MAT.dark:MAT.glass,.04);F(o.c,w,o.y1-.03,.06,MAT.frame,ft);F(o.c,w,o.y0+.03,.06,MAT.frame,ft);F(o.c-w/2+.03,.06,cy,hh,MAT.frame,ft);F(o.c+w/2-.03,.06,cy,hh,MAT.frame,ft);F(o.c,.05,cy,hh,MAT.frame,ft);F(o.c,w,cy+.18,.05,MAT.frame,ft);F(o.c,w+.16,o.y0-.04,.06,MAT.conc,th+.14)}
+ F(o.c,w,cy,hh,MAT.glass,.04);F(o.c,w,o.y1-.03,.06,MAT.frame,ft);F(o.c,w,o.y0+.03,.06,MAT.frame,ft);F(o.c-w/2+.03,.06,cy,hh,MAT.frame,ft);F(o.c+w/2-.03,.06,cy,hh,MAT.frame,ft);F(o.c,.05,cy,hh,MAT.frame,ft);F(o.c,w,cy+.18,.05,MAT.frame,ft);F(o.c,w+.16,o.y0-.04,.06,MAT.conc,th+.14)}
 function house(x,z,ry,ru,bo){const b=bo||(ru?SB(z):new Bld()),y0=Hf0(x,z)-.3;b.base=M4(x,y0,z,0,ry,0);const L=8,Dp=6,th=.24,h=3,fy=.7,pl=MAT.plaster;
  b.col=0x9a9890;b.box(L+.4,fy,Dp+.4,MAT.conc,0,fy/2,0);b.col=null;
  const win=c=>({c,w:1.15,y0:fy+.85,y1:fy+2.05}),walls=[[0,Dp/2,L,[win(-2.5),{c:0,w:1.2,y0:fy,y1:fy+2.15},win(2.5)]],[0,-Dp/2,L,[win(-2),win(2)]],[1,L/2,Dp,[win(0)]],[1,-L/2,Dp,[]]];
@@ -8350,7 +8350,7 @@ const W=[{n:'АК-74М',mx:30,rt:.092,sp:.028,sa:.0022,bd:40,hd:110,tk:2,rl:2.3,
 WP=W[0];
 let RC=null,TRG,DEBG,CHG,CASG,HOLEG,AMMOG,ME=null,FPVG=null;const SHL=[];
 function msg(s,t){msgS=s;msgT=t}
-function spawn(m){MODE=m;AT.t=22+rn()*16;try{P.sq=m<=2?3:0;const _bb=$('bq_b');if(_bb)_bb.textContent=['за мной','стоять','атака','сами'][P.sq]}catch(e){}RAID.on=m==7&&(!NET.on||!!NET.L.raid)?1:0;const S=[[20,4],[7,7],[32,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]][m];const nS=(CFG.nb|0)&&m<=2?clamp(CFG.nb|0,1,80):((S[m]||[0,0])[0]),zs=min(m==2?12:22,1500/max(1,nS));if(m==8)astInit();else if(m==9)rangeInit();else{const spW=60+min(700,nS*16);for(let i=0;i<nS;i++){const o=mkSol((rn()-.5)*spW,-30-i*zs+(rn()-.5)*12,0);o.hp*=DIF.hp;EN.push(o)}
+function spawn(m){MODE=m;AT.t=22+rn()*16;EDR_T=16;try{P.sq=m<=2?3:0;const _bb=$('bq_b');if(_bb)_bb.textContent=['за мной','стоять','атака','сами'][P.sq]}catch(e){}RAID.on=m==7&&(!NET.on||!!NET.L.raid)?1:0;const S=[[20,4],[7,7],[32,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]][m];const nS=(CFG.nb|0)&&m<=2?clamp(CFG.nb|0,1,80):((S[m]||[0,0])[0]),zs=min(m==2?12:22,1500/max(1,nS));if(m==8)astInit();else if(m==9)rangeInit();else{const spW=60+min(700,nS*16);for(let i=0;i<nS;i++){const o=mkSol((rn()-.5)*spW,-30-i*zs+(rn()-.5)*12,0);o.hp*=DIF.hp;EN.push(o)}
  for(let i=0;i<S[1];i++)EN.push(mkTank((i%2?1:-1)*(22+rn()*380),-120-i*110,(rn()-.5)*.8,i%3==1));
  // фланговые группы: бой идёт не в узком коридоре, а по всему фронту
  const nPF=(Q>1?12:Q>0?9:7);for(let i=0;i<nPF;i++){const sx=(i%2?1:-1)*(58+rn()*620),szf=-30-rn()*1050;const o=mkSol(clamp(P.x+sx,BX0+18,BX1-18),clamp(P.z+szf,BZ0+18,BZ1-18),0);o.hp*=DIF.hp;o.flank=1;EN.push(o)}
@@ -8373,7 +8373,7 @@ function fxStep(dt){for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.t+=dt;const 
  if(f.mesh){f.o.rotation.x+=f.av.x*dt;f.o.rotation.y+=f.av.y*dt;f.o.rotation.z+=f.av.z*dt;const gy=Hf(f.o.position.x,f.o.position.z)+.05;if(f.o.position.y<gy){f.o.position.y=gy;f.v.multiplyScalar(.3);f.v.y=abs(f.v.y)*.4;f.av.multiplyScalar(.4)}}
  else{f.o.scale.setScalar(f.s0+(f.s1-f.s0)*(1-(1-k)*(1-k)));f.m.opacity=f.op*(1-k)*(k<.06?k/.06:1);f.m.rotation+=f.rs*dt}}}
 function tracer(a,b,ally){const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,L=hyp(dx,dy,dz);if(L<3)return;const mat=ally?MAT.trA:MAT.trE,m=TR_P.pop()||new T.Mesh(TRG,mat);if(m.material!==mat)m.material=mat;m.scale.set(.04,.04,min(7,L*.4));m.position.copy(a);m.lookAt(b);sc.add(m);FX.push({o:m,mesh:1,tr:1,v:V(dx/L*330,dy/L*330,dz/L*330),life:L/330,t:0,g:0})}
-function blast(p,r,big=1){const q=p.clone(),gy=uH(q);try{lensBlast(q,r)}catch(e){}houseBlast(q,r);if(IBS.length)try{ibBreach(q,r)}catch(e){console.warn('breach',e)}scare(q.x,q.z,r*3);q.y=max(q.y,gy+.4);const ground=q.y<gy+2.5;
+function blast(p,r,big=1){glassSweep();if(GLASSM)for(const m of GLASSM){if(m.userData.gb||!m.visible)continue;const bs=m.geometry.boundingSphere||(m.geometry.computeBoundingSphere(),m.geometry.boundingSphere);if(bs){const c=m.localToWorld(bs.center.clone());if(c.distanceToSquared(p)<(bs.radius+r*1.5)*(bs.radius+r*1.5))glassBreak(m,p)}}const q=p.clone(),gy=uH(q);try{lensBlast(q,r)}catch(e){}houseBlast(q,r);if(IBS.length)try{ibBreach(q,r)}catch(e){console.warn('breach',e)}scare(q.x,q.z,r*3);q.y=max(q.y,gy+.4);const ground=q.y<gy+2.5;
  fxS(TX.fire,COL_FR0,q,V(),.16,r*.6,r*1.6,1,1);
  for(let i=0;i<7;i++)fxS(TX.fire,COL_FR1,V1.set(q.x+R()*r*.3,q.y+rn()*r*.25,q.z+R()*r*.3),V(R()*5,rn()*4+1,R()*5),.45+rn()*.4,r*.25,r*.6+rn(),1,1,0,2);
  const s0=NIGHT?.03:ground?.2:.1;for(let i=0;i<12;i++)fxS(TX.smoke,_FXC.setRGB(s0*(1+R()*.4),s0*(.95+R()*.3),s0*.85),V1.set(q.x+R()*r*.4,q.y+rn()*r*.3,q.z+R()*r*.4),V(R()*3,1.2+rn()*3.5,R()*3),3.5+rn()*3.5,1.2,r*.9+2+rn()*3,.85,0,.2,.4);
@@ -8382,6 +8382,8 @@ function blast(p,r,big=1){const q=p.clone(),gy=uH(q);try{lensBlast(q,r)}catch(e)
   _FXC.setRGB(dc*.7,dc*.55,dc*.4);for(let i=0;i<5;i++)fxS(TX.smoke,_FXC,q,V(R()*2,8+rn()*7,R()*2),1.4+rn()*.6,.8,2.5,.9,0,-9,.3);decal(MAT.soot,q.x,q.z,r*.8+rn(),rn()*TAU,1)}
  if(exL){exL.position.copy(q);exL.position.y+=1.5;exL.intensity=max(exL.intensity,4*big);exL.distance=r*9}
  const d=D?D.p.distanceTo(q):hyp(P.x-q.x,P.z-q.z);shk=max(shk,min(1,25/(d+10))*big);fwv=max(fwv,min(.9,60/(d*d/4+20))*big);SND.boom(q.x,q.y,q.z,big);if(!D&&d<13){P.cont=max(P.cont||0,2.4+(1-d/13)*2.8);if(tG-(P.contMsg||-99)>4){P.contMsg=tG;msg('⚠ КОНТУЗИЯ — уши заложило',2)}}}
+let GLASSM=null;function glassSweep(){if(GLASSM)return;GLASSM=[];for(const m of STATIC)if(m.material&&m.material.userData&&m.material.userData.surf=='glass')GLASSM.push(m)}
+function glassBreak(m,p){if(!m||m.userData.gb)return;m.userData.gb=1;m.visible=false;let i=STATIC.indexOf(m);if(i>=0)STATIC.splice(i,1);i=BL.indexOf(m);if(i>=0)BL.splice(i,1);if(p)try{for(let j=0;j<7;j++)fxS(TX.smoke,new T.Color(.7,.82,.88),V(p.x+R()*.6,p.y+R()*.4,p.z+R()*.6),V(R()*2.4,.5+rn()*1.6,R()*2.4),.55,.15,.04,.9,0,0,.5)}catch(e){}}
 function impact(p,n,surf){if(surf=='glass'&&A.sb&&A.sb.glass1){playSnd(rn()<.5?'glass1':'glass2',{v:.75,rate:.85+rn()*.3,rv:.3})}
  if(surf=='flesh'&&A.sb&&A.sb.impact1)playSnd('impact1',{v:.6,rate:.9+rn()*.25,rv:.1});
  if(surf=='metal'){if(A.sb&&A.sb.impact2)playSnd('impact2',{v:.5,rate:.8+rn()*.4,rv:.2});for(let i=0;i<5;i++)fxS(TX.fire,COL_SPK,p,V(R()*6+n.x*3,R()*5+n.y*3+2,R()*6+n.z*3),.15+rn()*.15,.08,.02,1,1,-9.8);return}
@@ -8424,7 +8426,7 @@ function penK(m){const mt=m&&m.material;if(!mt||Array.isArray(mt))return 0;if(mt
 const SHR=new T.Raycaster();
 function shotBlk(a,tx,ty,tz){const dx=tx-a.x,dy=ty-a.y,dz=tz-a.z,L=Math.sqrt(dx*dx+dy*dy+dz*dz);if(L<.6)return null;
  SHR.set(a,V3.set(dx/L,dy/L,dz/L));SHR.near=.25;SHR.far=L-.35;const hs=STATIC.length?SHR.intersectObjects(STATIC,false):[];let k=1,first=null;
- for(const h of hs){const q=penK(h.object);if(!q)return h.point.clone();k*=q;if(!first)first=h.point.clone();if(k<.3)return first}
+ for(const h of hs){const q=penK(h.object);if(q&&h.object.material&&h.object.material.userData.surf=='glass')glassBreak(h.object,h.point);if(!q)return h.point.clone();k*=q;if(!first)first=h.point.clone();if(k<.3)return first}
  if(!hs.length&&(hBlock(a.x,a.y,a.z,tx,ty,tz)||!losOK(a.x,a.y,a.z,tx,ty,tz)))return V(a.x+dx*.5,a.y+dy*.5,a.z+dz*.5);
  return k<1?{pen:k,at:first}:null}
 function esh(o,t,d,dm){if(o.mag!=null){o.mag--;if(o.mag<=0){o.rl=2+rn()*.9;o.aiT=min(o.aiT||0,.2);if(o.ally&&rn()<.25&&tG-(VO.r||-99)>18){VO.r=tG;say(pick(['Перезаряжаюсь!','Меняю магазин, прикройте!']),0,o)}else if(!o.ally&&rn()<.5)shout(o,['Перезарядка!','Пустой! Прикрой!','Меняю магазин!'])}}o.rk=1;o.zero=min(1,(o.zero||0)+.16);o.mzT=.06;try{botMzFx(o)}catch(e){}heard(o,55,o.ally||MODE==7?EN:AL);o.arms.rotation.x-=.06;o.mz.getWorldPosition(V1);SND.far(V1.x,V1.y,V1.z,o.ally?1:0);
@@ -9560,7 +9562,7 @@ function fireAt(sx,sy,pi=0){
  RC.setFromCamera({x:nx,y:ny},cam);
  const org=RC.ray.origin,dir=RC.ray.direction;
  let h=null,pk=1;const _pen=[];for(const it of RC.intersectObjects(BL,false)){const u=it.object.userData,ob=u&&u.o;if(ob&&(ob.dead||ob.t=='veh'))continue;if(!ob&&it.distance<120){const q=penK(it.object);if(q&&pk*q>=.3){pk*=q;_pen.push(it);continue}}h=it;break}
- for(const it of _pen){const n2=it.face?V2.copy(it.face.normal).transformDirection(it.object.matrixWorld):V2.set(0,1,0);const sf2=(it.object.material&&it.object.material.userData&&it.object.material.userData.surf)||'wood';impact(it.point,n2,sf2);hole2(it.point,n2,sf2,1)}
+ for(const it of _pen){const n2=it.face?V2.copy(it.face.normal).transformDirection(it.object.matrixWorld):V2.set(0,1,0);const sf2=(it.object.material&&it.object.material.userData&&it.object.material.userData.surf)||'wood';if(sf2=='glass')glassBreak(it.object,it.point);impact(it.point,n2,sf2);hole2(it.point,n2,sf2,1)}
  if(MODE==9&&rngShot(org,dir,h))return;if(NET.on&&netRay(h,pi))return;
  if(DR.length){_drm.length=0;for(let i=0;i<DR.length;i++)_drm.push(DR[i].m);RC.far=560;const dh=RC.intersectObjects(_drm,true)[0];RC.far=300;if(dh&&(!h||dh.distance<h.distance)){const q=DR.find(q=>{let p=dh.object;while(p){if(p===q.m)return true;p=p.parent}return false});if(q&&--q.hp<=0){kd(q);P.ddk=(P.ddk||0)+1}const dpt=dh.point.clone(),dnr=dh.face?V2.copy(dh.face.normal).transformDirection(dh.object.matrixWorld):V2.set(0,1,0);impact(dpt,dnr,'metal');if(!pi&&P.shots%4==0){if(GD[CW]&&GD[CW].fh){GD[CW].fh.getWorldPosition(V4);V4.add(cam.position)}else V4.copy(org).addScaledVector(dir,.9);V5.copy(dpt);tracer(V4,V5,0)}if(NET.on&&!pi)netShot(org,dir,dh.distance);hm=.15;if(!pi)SND.tick(1);return}}
  if(!pi&&P.shots%4==0){if(GD[CW]&&GD[CW].fh){GD[CW].fh.getWorldPosition(V4);V4.add(cam.position)}else V4.copy(org).addScaledVector(dir,.9);
@@ -11981,7 +11983,7 @@ function upSol(o,dt){if(o.net)return;if(RAID.on&&!RAID.prepDone&&!o.dead){o.spd=
    if((o.peek||o.pro)&&vis&&d<90&&solCanFire(o)&&(o.cd-=dt)<0){o.cd=o.pro?.9+rn()*.9:.35+rn()*.55;esh(o,th,d,o.ally?(th.t=='tank'?2:25):7)}}
   else if(th&&vis&&moving&&d<40&&solCanFire(o)&&(o.cd-=dt)<0&&rn()<.3){o.cd=1+rn();esh(o,th,d,o.ally?25:7)}
   aiX(o,th,d,vis,dt,moving);
-  if(o.op){const hid=o.st=='cover'&&!o.peek;o.dc=(o.dc==null?(o.ally?10:5+rn()*6):o.dc)-dt*(hid?1.4:1);if(o.dc<0){let dc0=0,dc1=0;for(let i=0;i<DR.length;i++)DR[i].side?dc1++:dc0++;if(o.ally){const n=spotT(o,170,EN,1);if(n&&dc1<2){launchDr(o,n[0],1);o.dc=28+rn()*10}else o.dc=4}else{const rr=spotT(o,170,paList(),0);if(rr&&dc0<3){launchDr(o,rr[0],0,rn()<.4?'bomb':'fpv');o.dc=18+rn()*14}else o.dc=3}}}}
+  if(o.op){const hid=o.st=='cover'&&!o.peek;o.dc=(o.dc==null?(o.ally?10:5+rn()*6):o.dc)-dt*(hid?1.4:1);if(o.dc<0){let dc0=0,dc1=0;for(let i=0;i<DR.length;i++)DR[i].side?dc1++:dc0++;if(o.ally){const n=spotT(o,170,EN,1);if(n&&dc1<2){launchDr(o,n[0],1);o.dc=28+rn()*10}else o.dc=4}else{const rr=spotT(o,170,paList(),0);let eok=rr&&dc0<2&&tG>EDR_T;if(eok&&rr[0]===P){let dp=0;for(let i=0;i<DR.length;i++)if(!DR[i].side&&DR[i].tg===P)dp++;if(dp>=1||rr[1]<55)eok=0}if(eok){launchDr(o,rr[0],0,rn()<.35?'bomb':'fpv');EDR_T=tG+24+rn()*16;o.dc=45+rn()*35}else o.dc=6}}}}
  solSep(o,dt);collide(o,.4);
  // 0.49.0: шёл, но не сдвинулся — значит упирается в стену: вытаскиваем и заново выбираем, куда идти
  const _bkmv=hyp(o.x-px,o.z-pz),_bkwant=o.st=='move';
@@ -15139,7 +15141,7 @@ function warAmb(dt){if(MAPD.br||MODE==4||over||!started)return;
    _FXC.setRGB(.07,.068,.065);fxS(TX.smoke,_FXC,V1.set(o.x+R()*3,uH(o)+2,o.z+R()*3),V(1+R()*.6,2.4+rn()*1.2,R()*.6),9+rn()*4,2.2,12,.6,0,.04,.15)}}}
 function airThreatStep(dt){if(over||!started||NET.on||MODE==4||MODE==5||MODE==7||MODE==8)return;
  if((AT.t-=dt)>0)return;
- AT.t=MODE==3?max(22,42-P.wave*2)+rn()*14:34+rn()*22;
+ AT.t=MODE==3?max(26,48-P.wave*2)+rn()*16:48+rn()*26;
  if(DR.some(q=>q.kind=='shahed'||q.kind=='geran5'||q.kind=='missile'))return;
  let k='shahed';
  if(MODE==3){const r=rn();k=P.wave>=5?(r<.45?'shahed':r<.8?'geran5':'missile'):P.wave>=3?(r<.62?'shahed':'geran5'):'shahed'}
