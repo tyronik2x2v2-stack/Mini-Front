@@ -1651,7 +1651,7 @@ html body #set.ovl{z-index:40!important;background:#080a09!important}
 <div id="updAlarm" role="alert"><span class="uaDot"></span><b id="updAlarmT">ВЫШЛО ОБНОВЛЕНИЕ</b><button id="updAlarmGo" type="button">ОБНОВИТЬ</button></div>
 <div id="updBn"><b id="updBnT">Доступно обновление</b><small id="updBnD"></small><div class="row"><button id="updBnGo">ОБНОВИТЬ</button><button id="updBnNo">Позже</button></div></div>
 <div id="updPr"><b id="updPrT">Загрузка</b><div id="updTrack"><div id="updBar"></div></div><span>Не закрывай приложение</span></div>
-<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.63.1</span></div>
+<div id="menu" data-s="0"><canvas id="mbg"></canvas><canvas id="m3d"></canvas><div id="crb"><span class="crv">0</span> кр.</div><div id="by">By @qweeky (Telegram)<span class="ver">0.63.2</span></div>
 <div id="home" class="scr"><div class="brand"><span class="kick">тактический шутер · 📹 вид бодикама · большие карты · сдача в плен</span><h1>МИНИ-ФРОНТ</h1></div>
 <div id="ntfCard" role="button" tabindex="0"><div class="ncIco">🔔</div><div class="ncTx"><b>ВКЛЮЧИ УВЕДОМЛЕНИЯ</b><small>приглашения в отряд, ответы, обновления игры и напоминания о бое — без них ты ничего не узнаешь, пока не откроешь игру</small></div><button class="ncGo" type="button">ВКЛЮЧИТЬ</button></div>
 <nav class="mnav"><button id="mPlay" class="hero">НАЧАТЬ БОЙ</button><button id="accBtn" class="accb">АККАУНТ<small id="accLbl">войти или регистрация</small></button><button id="ownNavBtn" class="accb own" style="display:none">ПАНЕЛЬ ВЛАДЕЛЬЦА<small>баны · муты · заморозки · выдачи · сервер</small></button><button id="mShop">КЕЙСЫ</button><button id="mArs">АРСЕНАЛ</button><button id="mProf">ПРОФИЛЬ</button><button id="st">НАСТРОЙКИ</button><button id="updBtn"><span id="updBtnMain">ОБНОВЛЕНИЯ</span><small id="updBtnVer">версия 0.55.1 · проверить</small></button><button id="chlogBtn">ЧТО НОВОГО</button></nav>
@@ -6378,7 +6378,7 @@ var MOCAP_J={"fps":30,"joints":["pelvis","neck","head","shL","shR","elL","elR","
 {
 'use strict';
 if(typeof THREE==='undefined'){document.getElementById('ld').textContent='Не удалось загрузить three.js — нужен интернет при первом запуске.'}
-const APPVER='0.63.1';
+const APPVER='0.63.2';
 // ===== 0.62.0: большое дополнение — светошумовая и снежки, фото/клип, салют и ёлка, тир, спектатор, голосовое радио, кланы =====
 const MF={flsI:0,flsT:0,shotP:0,treeT:0,treeMats:[],rngPlaced:0,rhOn:false,vtT:0,sqT:0};
 let FWQ=null;const FWP=[];
@@ -8401,9 +8401,9 @@ function dmg(o,h,src){if(o.dead)return;if(o.net){netHit(o,h,src);return}if(o.t==
  else tankDie(o)}
 function hurt(d,sx,sz){if(over||PD.on||RAID.on&&!RAID.prepDone)return;if(sx!=null){P.lhx=sx;P.lhz=sz}if(NET.on&&NET.dead)return;
  if(P.veh&&P.veh.sp&&P.veh.sp.tk&&!P.veh.dead){dmgVeh(P.veh,max(3,d*.6));shk=max(shk,min(.7,d*.02));SND.tink(2);return}if(P.arm>0){const a=min(P.arm/1.2,d*ARMK);P.arm=max(0,P.arm-a*1.2);d-=a;SND.armor()}P.hp-=d;if(P.hp>0&&d>=20)gunDropChance(d);if(d>=5&&rn()<.3&&!P.bleed){P.bleed=1;P.bleedT=1.4}bloodScreen(d);limbHit(d);dmgV=min(1,dmgV+d/30);SND.hurt();if(P.hp<35&&P.hp>0&&tG-(HC.hw||-99)>12){HC.hw=tG;try{say('Ранен! Нужна аптечка!')}catch(e){}}shk=max(shk,min(.6,d/50));if(CFG.bc&&!D&&!P.veh){const k=min(1.4,max(.25,d/18));if(sx!=null){const dx=sx-P.x,dz=sz-P.z,dl=hyp(dx,dz)||1,fwd=(-dx*sin(BC.y)-dz*cos(BC.y))/dl,rgt=(dx*cos(BC.y)-dz*sin(BC.y))/dl;BC.pkv+=(fwd*1.7-.45)*k;BC.krv+=(rgt*2.4+R()*.4)*k;BC.ywv+=rgt*1.35*k}else{BC.pkv+=1.1*k;BC.krv+=R()*1.8*k}BC.jv-=1.35*k}if(sx!=null)dirInd(sx,sz);if(P.hp<=0)die()}
-function areaDmg(p,r,src,tk,ff){if(NET.on)netSend({t:'b',p:[r2(p.x),r2(p.y),r2(p.z)],r});const drSrc=!!DRONE_SRC[src];const sh=o=>{try{return hBlock(p.x,p.y+.3,p.z,o.x,uH(o)+1,o.z)?3.3:1}catch(e){return 1}};for(const o of EN){if(o.dead||o.net)continue;if(drSrc&&inShelter(o))continue;const d=hyp(o.x-p.x,o.z-p.z)*(o.t=='tank'?1:sh(o));if(o.t=='tank'){if(tk&&d<r*.75)dmg(o,tk,src)}else if(d<r){o.kbA=atan2(o.x-p.x,o.z-p.z);o.kbP=clamp(1-d/r,0,1);dmg(o,d<r*.5?999:(1-d/r)*260,src)}}
+function areaDmg(p,r,src,tk,ff){if(NET.on)netSend({t:'b',p:[r2(p.x),r2(p.y),r2(p.z)],r});const drSrc=!!DRONE_SRC[src];const sh=o=>{try{return hBlock(p.x,p.y+.3,p.z,o.x,uH(o)+1,o.z)?3.3:1}catch(e){return 1}};for(const o of EN){if(o.dead||o.net)continue;if(drSrc&&inShelter(o))continue;const d=hyp(o.x-p.x,o.z-p.z)*sh(o);if(o.t=='tank'){if(tk&&d<r*.75)dmg(o,tk,src)}else if(d<r){o.kbA=atan2(o.x-p.x,o.z-p.z);o.kbP=clamp(1-d/r,0,1);dmg(o,d<r*.5?999:(1-d/r)*260,src)}}
  if(ff)for(const o of AL){if(o.dead||o.net)continue;if(drSrc&&inShelter(o))continue;const d=hyp(o.x-p.x,o.z-p.z)*sh(o);if(d<r)dmg(o,d<r*.5?999:(1-d/r)*260,src)}
- for(const b of EN_B)if(!b.dead){const db=hyp(b.x-p.x,b.z-p.z);if(db<r)dmg(b,(1-db/r)*300,src)}if(!(drSrc&&inShelter(P))){const gyP=(()=>{try{return Hf(P.x,P.z)}catch(e){return P.y||0}})();const d=hyp(P.x-p.x,P.z-p.z,(gyP+1-p.y)*.5)*sh(P);if(d<r*.8&&netCanHurt(NET.id))hurt((1-d/(r*.8))*95+5,p.x,p.z)}}
+ for(const b of EN_B)if(!b.dead&&!(drSrc&&inShelter(b))){const db=hyp(b.x-p.x,b.z-p.z)*sh(b);if(db<r)dmg(b,(1-db/r)*300,src)}if(!(drSrc&&inShelter(P))){const gyP=(()=>{try{return Hf(P.x,P.z)}catch(e){return P.y||0}})();const d=hyp(P.x-p.x,P.z-p.z,(gyP+1-p.y)*.5)*sh(P);if(d<r*.8&&netCanHurt(NET.id))hurt((1-d/(r*.8))*95+5,p.x,p.z)}}
 function boom(p,r,src){blast(p,r,1.2);areaDmg(p,r,src,100,1)}
 function tankDie(o){blast(V(o.x,uH(o)+1.6,o.z),8,1.4);o.hm.forEach(m=>m.material=MAT.burnt);sc.attach(o.tu);o.pop={v:V(R()*4,10+rn()*6,R()*4),av:V(R()*3,R()*5,R()*3),done:0};o.cook=5+rn()*3;o.fireT=0;o.smT=0;o.mz.visible=false}
 // ---- AI ----
@@ -8524,10 +8524,10 @@ function drBoom(q){const p=q.p.clone(),k=q.kind;rmDr(q);
  blast(p,rad,bs);
  if(isSh){try{SND.shBoom(p.x,p.y,p.z,q.side?2.2:1.7)}catch(e){}}const sh=o=>{try{return hBlock(p.x,p.y,p.z,o.x,uH(o)+1,o.z)?2.4:1}catch(e){return 1}};
  const dmgSrc=q.side?'dr':'ally',tkDmg=isSh?99999:110,shDmg=isSh?99999:999;
- for(const e of EN)if(!e.dead&&!inShelter(e)&&hyp(e.x-p.x,e.z-p.z)*(e.t=='tank'?1:sh(e))<rad&&(q.side||e.t!='tank')){if(isSh)e.noDown=1;dmg(e,e.t=='tank'?tkDmg:shDmg,dmgSrc)}
+ for(const e of EN)if(!e.dead&&!inShelter(e)&&hyp(e.x-p.x,e.z-p.z)*sh(e)<rad&&(q.side||e.t!='tank')){if(isSh)e.noDown=1;dmg(e,e.t=='tank'?tkDmg:shDmg,dmgSrc)}
  if(isSh){
-  for(const b of EN_B)if(!b.dead&&hyp(b.x-p.x,b.z-p.z)<rad)dmg(b,99999,dmgSrc);
-  for(const v of VEH)if(!v.dead&&v!==P.veh&&hyp(v.x-p.x,v.z-p.z)<rad)dmgVeh(v,99999);
+  for(const b of EN_B)if(!b.dead&&!inShelter(b)&&hyp(b.x-p.x,b.z-p.z)*sh(b)<rad)dmg(b,99999,dmgSrc);
+  for(const v of VEH)if(!v.dead&&v!==P.veh&&hyp(v.x-p.x,v.z-p.z)*sh(v)<rad)dmgVeh(v,99999);
  }
  if(!q.side)for(const a of AL)if(!a.dead&&!inShelter(a)&&hyp(a.x-p.x,a.z-p.z)*sh(a)<rad){if(isSh)a.noDown=1;dmg(a,shDmg)}
  if(!q.side&&!inShelter(P)){const d=hyp(P.x-p.x,P.z-p.z)*sh(P);if(d<rad){if(P.veh)dmgVeh(P.veh,isSh?99999:k=='missile'?260:180);else if(isSh){P.arm=0;P.down=0;hurt(99999,p.x,p.z)}else{const mx=k=='missile'?85:k=='geran5'?72:60;hurt(lerp(mx,22,d/rad)*DIF.dm,p.x,p.z)}}}
@@ -8536,10 +8536,10 @@ function drBoom(q){const p=q.p.clone(),k=q.kind;rmDr(q);
 // Не взрывается: ни по врагу, ни по земле, ни при гибели. Только ломает дроны.
 function breakDr(q){const p=q.p.clone(),k=q.kind;rmDr(q);impact(p,V(0,1,0),'metal');if(k=='shahed'||k=='geran5'||k=='missile')blast(p,3.5,.6)}
 function drInt(q,dt){const gy=Hf(q.p.x,q.p.z);
- if(!q.tg||DR.indexOf(q.tg)<0){q.tg=null;let bd=1e18;for(const t of DR){if(t===q||t.side)continue;const d=q.p.distanceTo(t.p);if(d<bd){bd=d;q.tg=t}}}
+ if(!q.tg||DR.indexOf(q.tg)<0){q.tg=null;let bd=1e18;for(const t of DR){if(t===q||t.side)continue;const d=q.p.distanceTo(t.p);if(d<bd&&losOK(q.p.x,q.p.y,q.p.z,t.p.x,t.p.y,t.p.z)){bd=d;q.tg=t}}}
  const t=q.tg;
  if(t){const dx=t.p.x-q.p.x,dy=t.p.y-q.p.y,dz=t.p.z-q.p.z,hd=hyp(dx,dz)||.01,sp=t.kind=='missile'?128:t.kind=='geran5'?76:t.kind=='shahed'?54:q.p.distanceTo(t.p)>20?34:22;V3.set(dx/hd*sp,clamp(dy*2.8,-24,24),dz/hd*sp)}else{const a=q.t*.5+q.seed,hx=q.home?q.home.x:q.p.x,hz=q.home?q.home.z:q.p.z,tx=hx+cos(a)*22,tz=hz+sin(a)*22,dx=tx-q.p.x,dz=tz-q.p.z,hd=hyp(dx,dz)||1;V3.set(dx/hd*13,clamp((gy+(q.alt||14)-q.p.y)*1.4,-6,6),dz/hd*13)}
- V3.x+=sin(q.t*3.3+q.seed)*1.4;V3.z+=cos(q.t*2.7+q.seed)*1.4;V3.y+=sin(q.t*4.1+q.seed)*.7;q.vel.lerp(V3,1-Math.exp(-dt*3.4));q.p.addScaledVector(q.vel,dt);
+ V3.x+=sin(q.t*3.3+q.seed)*1.4;V3.z+=cos(q.t*2.7+q.seed)*1.4;V3.y+=sin(q.t*4.1+q.seed)*.7;q.vel.lerp(V3,1-Math.exp(-dt*3.4));{const _ox=q.p.x,_oy=q.p.y,_oz=q.p.z;q.p.addScaledVector(q.vel,dt);if(drHitSeg(_ox,_oy,_oz,q.p.x,q.p.y,q.p.z)){q.p.x=_ox;q.p.y=_oy;q.p.z=_oz;rmDr(q);msg('Перехватчик разбился',1.6);return}}
  q.m.rotation.set(clamp(q.vel.y*.02,-.5,.5),atan2(q.vel.x,q.vel.z),clamp(-hyp(q.vel.x,q.vel.z)*.012,-.55,0),'YXZ');
  if(t&&q.p.distanceTo(t.p)<(t.kind=='missile'||t.kind=='geran5'||t.kind=='shahed'?2.6:1.7)){const air=t.kind=='shahed'||t.kind=='geran5'||t.kind=='missile';breakDr(t);rmDr(q);P.ddk=(P.ddk||0)+1;if(air){P.score+=300;kfeed('Воздушная цель перехвачена! +300');msg('Воздушная цель сбита перехватчиком!',2.2)}else msg('Вражеский дрон сбит перехватчиком',2);return}
  if(q.p.y<gy+.25||hitStatic(q.p.x,q.p.y,q.p.z,gy)){rmDr(q);msg('Перехватчик разбился',1.6);return}
@@ -8565,6 +8565,7 @@ let SHEL_MSG=-99;
 // высота с запасным значением: Hf может быть нестабилен, пока фоном кэшируются карты
 function gHf(x,z,fb){try{const v=Hf(x,z);return isFinite(v)?v:fb}catch(e){return fb}}
 function shelHint(){if(tG-(SHEL_MSG||-99)>7){SHEL_MSG=tG;try{msg('Ты в укрытии — дроны тебя не видят',2)}catch(e){}}}
+function drHitSeg(x0,y0,z0,x1,y1,z1){if(hBlock(x0,y0,z0,x1,y1,z1))return 1;const dx=x1-x0,dy=y1-y0,dz=z1-z0,L=Math.hypot(dx,dy,dz),n=Math.max(1,Math.min(28,Math.ceil(L/.45)));for(let i=1;i<=n;i++){const t=i/n,x=x0+dx*t,y=y0+dy*t,z=z0+dz*t,gy=Hf(x,z);if(y<gy+.15||hitStatic(x,y,z,gy))return 1}return 0}
 function drStep(dt){for(let i=DR.length-1;i>=0;i--){const q=DR[i];if(!q)continue;const t=q.tg;q.t+=dt;
  if(q.pilot)continue;   // 0.36.0: пилотируемый дрон ведёт игрок (stepPilot)
  // цель спряталась в помещении — дрон её не видит, облетает и уходит
@@ -8582,7 +8583,7 @@ function drStep(dt){for(let i=DR.length-1;i>=0;i--){const q=DR[i];if(!q)continue
   const dx0=tx0-q.p.x,dz0=tz0-q.p.z,L0=hyp(dx0,dz0)||1,sp0=air0?(q.sp||36):15;
   V3.set(dx0/L0*sp0,clamp((ty0-q.p.y)*1.2,-8,8),dz0/L0*sp0);
   q.vel.lerp(V3,1-Math.exp(-dt*1.8));
-  q.p.addScaledVector(q.vel,dt);
+  {const _ox=q.p.x,_oy=q.p.y,_oz=q.p.z;q.p.addScaledVector(q.vel,dt);if(drHitSeg(_ox,_oy,_oz,q.p.x,q.p.y,q.p.z)){q.p.x=_ox;q.p.y=_oy;q.p.z=_oz;drBoom(q);continue}}
   const gyy=gHf(q.p.x,q.p.z,gy0);if(q.p.y<gyy+.6)q.p.y=gyy+.6;
   q.m.rotation.set(0,atan2(q.vel.x,q.vel.z),clamp(-hyp(q.vel.x,q.vel.z)*.012,-.4,0),'YXZ');
   continue;
@@ -8591,7 +8592,7 @@ function drStep(dt){for(let i=DR.length-1;i>=0;i--){const q=DR[i];if(!q)continue
  const air=q.kind=='shahed'||q.kind=='geran5'||q.kind=='missile';
  if(!q.side&&q.kind!='missile'&&P.ewT>0&&!(q.jam>0)&&hyp(q.p.x-P.x,q.p.z-P.z)<(q.kind=='shahed'?165:130)){q.jam=P.ewT+(q.kind=='geran5'?1.2:2.2);if(q.kind=='geran5'){q.wobX=(rn()<.5?1:-1)*(18+rn()*22);q.wobZ=(rn()<.5?1:-1)*(18+rn()*22)}}
  const gy=Hf(q.p.x,q.p.z);
- if(q.jam>0&&q.kind!='geran5'){q.jam-=dt;q.vel.x+=R()*dt*16;q.vel.z+=R()*dt*16;q.vel.y-=7*dt;q.p.addScaledVector(q.vel,dt);q.m.rotation.x+=R()*dt*5;q.m.rotation.z+=R()*dt*5;if(q.p.y<gy+.25||hitStatic(q.p.x,q.p.y,q.p.z,gy))drBoom(q);continue}
+ if(q.jam>0&&q.kind!='geran5'){q.jam-=dt;q.vel.x+=R()*dt*16;q.vel.z+=R()*dt*16;q.vel.y-=7*dt;{const _ox=q.p.x,_oy=q.p.y,_oz=q.p.z;q.p.addScaledVector(q.vel,dt);if(drHitSeg(_ox,_oy,_oz,q.p.x,q.p.y,q.p.z)){q.p.x=_ox;q.p.y=_oy;q.p.z=_oz;drBoom(q);continue}}q.m.rotation.x+=R()*dt*5;q.m.rotation.z+=R()*dt*5;if(q.p.y<gy+.25||hitStatic(q.p.x,q.p.y,q.p.z,gy))drBoom(q);continue}
  if(q.kind=='int'){drInt(q,dt);continue}
  if(air){
   if(!t||q.t>65){rmDr(q);continue}
@@ -8601,7 +8602,7 @@ function drStep(dt){for(let i=DR.length-1;i>=0;i--){const q=DR[i];if(!q)continue
    if(!a||DR.indexOf(a)<0||a.side){q.airTg=null;q.tg={x:a?a.p.x:t.x,z:a?a.p.z:t.z}}
    else{
     const dx=a.p.x-q.p.x,dy=a.p.y-q.p.y,dz=a.p.z-q.p.z,ll=hyp(dx,dy,dz)||.01,spq=(q.sp||44)*1.3;
-    V3.set(dx/ll*spq,dy/ll*spq,dz/ll*spq);q.vel.lerp(V3,1-Math.exp(-dt*3.4));q.p.addScaledVector(q.vel,dt);
+    V3.set(dx/ll*spq,dy/ll*spq,dz/ll*spq);q.vel.lerp(V3,1-Math.exp(-dt*3.4));{const _ox=q.p.x,_oy=q.p.y,_oz=q.p.z;q.p.addScaledVector(q.vel,dt);if(drHitSeg(_ox,_oy,_oz,q.p.x,q.p.y,q.p.z)){q.p.x=_ox;q.p.y=_oy;q.p.z=_oz;drBoom(q);continue}}
     const hs2=hyp(q.vel.x,q.vel.z)||1;
     q.m.rotation.set(-atan2(q.vel.y,hs2),atan2(q.vel.x,q.vel.z),sin(q.t*2+q.seed)*.06,'YXZ');
     if(ll<2.4)drBoom(q);
@@ -8614,7 +8615,7 @@ function drStep(dt){for(let i=DR.length-1;i>=0;i--){const q=DR[i];if(!q)continue
   const sp=(q.sp||36)*(q.ph=='dive'?1.15:1);
   if(q.ph=='cruise')V3.set(dx/hd*sp,clamp((gy+q.alt-q.p.y)*1.5+(wob?sin(q.t*5)*6:0),-10,10),dz/hd*sp);
   else{const dy=ty-q.p.y,l=hyp(hd,dy)||1;V3.set(dx/l*sp,dy/l*sp+(wob?sin(q.t*6)*4:0),dz/l*sp)}
-  q.vel.lerp(V3,1-Math.exp(-dt*(q.kind=='missile'?4.2:2.6)));q.p.addScaledVector(q.vel,dt);
+  q.vel.lerp(V3,1-Math.exp(-dt*(q.kind=='missile'?4.2:2.6)));{const _ox=q.p.x,_oy=q.p.y,_oz=q.p.z;q.p.addScaledVector(q.vel,dt);q._seg=drHitSeg(_ox,_oy,_oz,q.p.x,q.p.y,q.p.z)||0;if(q._seg){q.p.x=_ox;q.p.y=_oy;q.p.z=_oz}}
   const hsp=hyp(q.vel.x,q.vel.z)||1;
   q.m.rotation.set(-atan2(q.vel.y,hsp),atan2(q.vel.x,q.vel.z),wob?sin(q.t*7)*.45:sin(q.t*2+q.seed)*.06,'YXZ');
   if((q.kind=='geran5'||q.kind=='missile')&&(q.smT-=dt)<0){
@@ -8622,15 +8623,15 @@ function drStep(dt){for(let i=DR.length-1;i>=0;i--){const q=DR[i];if(!q)continue
    const fw=V1.copy(q.vel).normalize(),spPos=q.p.clone().addScaledVector(fw,q.kind=='missile'?-2.3:-1.8);
    fxS(TX.smoke,q.kind=='missile'?new T.Color(.85,.88,.92):new T.Color(.45,.46,.5),spPos,V(R()*.5,R()*.4,R()*.5),q.kind=='missile'?1.8:.9,q.kind=='missile'?.55:.28,q.kind=='missile'?1.7:.9,q.kind=='missile'?.6:.35,0)
   }
-  if((hyp(t.x-q.p.x,t.z-q.p.z)<2.6&&abs(q.p.y-ty)<2.8)||q.p.y<gy+.35||((!q.side||q.t>.6)&&hitStatic(q.p.x,q.p.y,q.p.z,gy)))drBoom(q);
+  if(q._seg||(hyp(t.x-q.p.x,t.z-q.p.z)<2.6&&abs(q.p.y-ty)<2.8)||q.p.y<gy+.35||hitStatic(q.p.x,q.p.y,q.p.z,gy))drBoom(q);
   continue
  }
  if(!t||t.dead||q.t>(q.kind=='bomb'?120:60)){rmDr(q);continue}if(q.kind=='bomb'){drBomber(q,t,dt);continue}
  const ty=uH(t)+(t===P?1.2+P.h:1),dx=t.x-q.p.x,dz=t.z-q.p.z,hd=hyp(dx,dz)||.01;if(q.ph=='climb'&&hd<q.alt*1.4)q.ph='dive';
  if(q.ph=='climb')V3.set(dx/hd*16,clamp((gy+q.alt-q.p.y)*1.5,-6,8),dz/hd*16);else{const dy=ty-q.p.y,l=hyp(hd,dy)||1;V3.set(dx/l*24,dy/l*24,dz/l*24)}
- V3.x+=sin(q.t*3.1+q.seed)*1.6;V3.z+=cos(q.t*2.7+q.seed)*1.6;V3.y+=sin(q.t*4.3+q.seed)*.8;q.vel.lerp(V3,1-Math.exp(-dt*2.4));q.p.addScaledVector(q.vel,dt);
+ V3.x+=sin(q.t*3.1+q.seed)*1.6;V3.z+=cos(q.t*2.7+q.seed)*1.6;V3.y+=sin(q.t*4.3+q.seed)*.8;q.vel.lerp(V3,1-Math.exp(-dt*2.4));{const _ox=q.p.x,_oy=q.p.y,_oz=q.p.z;q.p.addScaledVector(q.vel,dt);q._seg=drHitSeg(_ox,_oy,_oz,q.p.x,q.p.y,q.p.z)||0;if(q._seg){q.p.x=_ox;q.p.y=_oy;q.p.z=_oz}}
  q.m.rotation.set(clamp(hyp(q.vel.x,q.vel.z)*.03,0,.6),atan2(q.vel.x,q.vel.z),sin(q.t*5+q.seed)*.08,'YXZ');
- if((hd<1.8&&abs(q.p.y-ty)<2)||q.p.y<gy+.2||hitStatic(q.p.x,q.p.y,q.p.z,gy))drBoom(q)}}
+ if(q._seg||(hd<1.8&&abs(q.p.y-ty)<2)||q.p.y<gy+.2||hitStatic(q.p.x,q.p.y,q.p.z,gy))drBoom(q)}}
 function launch(tp){if(D||(MODE==7&&tp=='scout')||(P.dr<1&&tp!='scout')||over||!started||paused||P.veh||P.br||P.rl>0||P.sw>0||P.thr>0||P.healT>0)return;const bomb=tp=='bomb'||tp=='scout',sct=tp=='scout';if(!sct)P.dr--;P.aim=0;F=0;const p=V(P.x,Hf(P.x,P.z)+P.h+2.2,P.z);
  D={p,type:sct?'scout':bomb?'bomb':'fpv',bombs:sct?0:bomb?4:0,alt:sct?55:24,v:V(-sin(P.yaw)*3,2,-cos(P.yaw)*3),yaw:P.yaw,pit:sct?-.75:bomb?-1.15:.05,roll:0,lyaw:P.yaw,thr:.4,t:0,o:{x:P.x,z:P.z},sig:1,dist:0,dead:0,deadT:0,bat:1,voice:voice('drone')};body.classList.add('fp');SND.launch();
  if(ME){ME.g.position.set(P.x,Hf(P.x,P.z),P.z);ME.g.rotation.y=P.yaw+PI;ME.g.visible=true;try{if(ME.glb){if(!ME.glb.gun)ME.glb.gun=mocMkGun(ME.g);ME.g.updateMatrixWorld(true);if(!(ME.glb.M&&MFMO.ready()&&mocStatic(ME.g,ME.glb,1,0,{aimP:-.1,mAim:0}))){fitGlbPose(ME);mocGunBones(ME,ME.g,ME.glb)}}}catch(e){console.warn('me pose',e)}}if(FPVG)FPVG.visible=!bomb;if(sct)msg('Разведдрон: держит 55 м, подсвечивает врагов в кадре. «АРТА» / B — удар по центру кадра',3.5);else if(bomb)msg('Сброс-дрон: 4 ВОГа, держит высоту 24 м. Сброс — пробел, ЛКМ или «СБРОС»',3)}
@@ -8798,7 +8799,7 @@ function stepPilot(dt){
  // лёгкая доводка перехватчика на цель в узком конусе (не мешает ручному управлению)
  if(isInt){
   let best=null,bd=340;
-  for(const t of DR){if(t===q||t.side)continue;const dd=q.p.distanceTo(t.p);if(dd<bd){bd=dd;best=t}}
+  for(const t of DR){if(t===q||t.side)continue;const dd=q.p.distanceTo(t.p);if(dd<bd&&losOK(q.p.x,q.p.y,q.p.z,t.p.x,t.p.y,t.p.z)){bd=dd;best=t}}
   d.lock=best;
   if(best){
    const dy=best.p.y-q.p.y,dz=hyp(best.p.x-q.p.x,best.p.z-q.p.z);
@@ -8810,7 +8811,7 @@ function stepPilot(dt){
  const sp=isInt?lerp(46,96,d.thr):lerp(32,64,d.thr),cp=cos(d.pit);
  V3.set(-sin(d.yaw)*cp*sp,sin(d.pit)*sp,-cos(d.yaw)*cp*sp);
  d.v.lerp(V3,1-Math.exp(-dt*(isInt?5.4:2.7)));
- q.p.addScaledVector(d.v,dt);if(q.p.y>150)q.p.y=150;if(q.p.y<Hf(q.p.x,q.p.z)+.3)q.p.y=Hf(q.p.x,q.p.z)+.3;
+ {const _ox=q.p.x,_oy=q.p.y,_oz=q.p.z;q.p.addScaledVector(d.v,dt);q._seg=drHitSeg(_ox,_oy,_oz,q.p.x,q.p.y,q.p.z)||0;if(q._seg){q.p.x=_ox;q.p.y=_oy;q.p.z=_oz}}if(q.p.y>150)q.p.y=150;if(q.p.y<Hf(q.p.x,q.p.z)+.3)q.p.y=Hf(q.p.x,q.p.z)+.3;
  const yr=angW(d.yaw-(d.lyaw==null?d.yaw:d.lyaw))/max(dt,1e-3);d.lyaw=d.yaw;
  d.roll=damp(d.roll||0,clamp(-yr*.24-st*.14,-.95,.95),7,dt);
  q.m.rotation.set(-d.pit,d.yaw+PI,d.roll,'YXZ');
@@ -8824,7 +8825,7 @@ function stepPilot(dt){
     kfeed(air?'Воздушная цель перехвачена! +300':'Вражеский дрон сбит! +150');
     msg(air?'Воздушная цель сбита перехватчиком!':'Вражеский дрон сбит',2);SND.tink(4);shk=max(shk,.25);break}
   }
-  if(q.p.y<gy+.45||hitStatic(q.p.x,q.p.y,q.p.z,gy)){blast(q.p.clone(),2.2,.35);SND.boom(q.p.x,q.p.y,q.p.z,.5);rmDr(q);killDrone('ПЕРЕХВАТЧИК РАЗБИЛСЯ');return}
+  if(q._seg||q.p.y<gy+.45||hitStatic(q.p.x,q.p.y,q.p.z,gy)){blast(q.p.clone(),2.2,.35);SND.boom(q.p.x,q.p.y,q.p.z,.5);rmDr(q);killDrone('ПЕРЕХВАТЧИК РАЗБИЛСЯ');return}
  }else{
   const tg=d.tgt;
   if(tg){
@@ -8836,7 +8837,7 @@ function stepPilot(dt){
    }
    if(q.p.distanceTo(V3.set(tg.x,ty,tg.z))<8.5){drBoom(q);killDrone('ЦЕЛЬ ПОРАЖЕНА');return}
   }
-  if(q.p.y<gy+.55||hitStatic(q.p.x,q.p.y,q.p.z,gy)){drBoom(q);killDrone('ЦЕЛЬ ПОРАЖЕНА');return}
+  if(q._seg||q.p.y<gy+.55||hitStatic(q.p.x,q.p.y,q.p.z,gy)){drBoom(q);killDrone('ЦЕЛЬ ПОРАЖЕНА');return}
  }
  const dist=hyp(q.p.x-d.o.x,q.p.z-d.o.z);
  d.dist=dist;d.bat=clamp(1-d.t/(isInt?95:120),0,1);
@@ -8937,11 +8938,11 @@ function detonate(){if(D&&!D.dead){if(D.type=='scout'){callArt();return}if(D.typ
 function stepDrone(dt){const d=D;if(d.type=='int'||d.type=='shahed'){if(d.dead){d.deadT-=dt;if(d.deadT<=0)endDrone();return}stepPilot(dt);return}
  d.t+=dt;if(d.dead){d.deadT-=dt;if(d.deadT<=0)endDrone();return}if(d.type!='fpv'){stepBomber(dt);return}
  const ti=clamp(-jy+(K.KeyW?1:0)-(K.KeyS?1:0),-1,1),st=clamp(jx+(K.KeyD?1:0)-(K.KeyA?1:0),-1,1);d.thr=damp(d.thr,.42+ti*.5,4,dt);const sp=4+d.thr*28,cp=cos(d.pit),sy=sin(d.yaw),cy=cos(d.yaw);
- V3.set(-sy*cp*sp+cy*st*7,sin(d.pit)*sp,-cy*cp*sp-sy*st*7);d.v.lerp(V3,1-Math.exp(-2.6*dt));d.v.x+=R()*dt*3;d.v.z+=R()*dt*3;d.v.y+=R()*dt*2;d.p.addScaledVector(d.v,dt);if(d.p.y>140)d.p.y=140;
+ V3.set(-sy*cp*sp+cy*st*7,sin(d.pit)*sp,-cy*cp*sp-sy*st*7);d.v.lerp(V3,1-Math.exp(-2.6*dt));d.v.x+=R()*dt*3;d.v.z+=R()*dt*3;d.v.y+=R()*dt*2;{const _ox=d.p.x,_oy=d.p.y,_oz=d.p.z;d.p.addScaledVector(d.v,dt);d._seg=drHitSeg(_ox,_oy,_oz,d.p.x,d.p.y,d.p.z)||0;if(d._seg){d.p.x=_ox;d.p.y=_oy;d.p.z=_oz}}if(d.p.y>140)d.p.y=140;
  const yr=(d.yaw-d.lyaw)/max(dt,1e-3);d.lyaw=d.yaw;d.roll=damp(d.roll,clamp(-yr*.1-st*.45,-1,1),6,dt);
  cam.position.copy(d.p);cam.rotation.set(d.pit+sin(d.t*13)*.004*d.thr,d.yaw+sin(d.t*7)*.003,d.roll+sin(d.t*9)*.006,'YXZ');
  const dist=hyp(d.p.x-d.o.x,d.p.z-d.o.z),gy=Hf(d.p.x,d.p.z);let sg=clamp(1-(dist-200)/250,0,1)*clamp((d.p.y-gy)/3+.5,.4,1);if(P.ewT>0)sg*=.25;d.sig=damp(d.sig,sg,3,dt);d.dist=dist;d.bat=max(0,1-d.t/95);
- let hit=d.p.y<gy+.25||hitStatic(d.p.x,d.p.y,d.p.z,gy);
+ let hit=d._seg||d.p.y<gy+.25||hitStatic(d.p.x,d.p.y,d.p.z,gy);
  if(!hit)for(const o of EN){if(o.dead)continue;const r=o.t=='tank'?3.6:1.4,hh=o.t=='tank'?3.4:2.2;if(hyp(o.x-d.p.x,o.z-d.p.z)<r&&d.p.y<uH(o)+hh){hit=true;break}}
  if(!hit)for(const q of DR)if(q.p.distanceTo(d.p)<1.2){hit=true;break}
  if(hit){boom(d.p.clone(),8,'dr');killDrone('ПОДРЫВ')}else if((d.sig<.05&&rn()<dt*1.5)||d.bat<=0||dist>460)killDrone('СИГНАЛ ПОТЕРЯН')}
@@ -11348,13 +11349,13 @@ function spotStep(){if(!SPOT)return;const v=P.veh;if(v&&!v.dead&&(NIGHT||v.light
  else if(P.fl2&&!D){V1.set(0,0,-1).applyQuaternion(cam.quaternion);SPOT.position.copy(cam.position).add(V2.set(cos(P.yaw)*.25,-.25,-sin(P.yaw)*.25));SPOT.target.position.copy(cam.position).addScaledVector(V1,12);SPOT.intensity=2.4;SPOT.angle=.42}else SPOT.intensity=0;SPOT.target.updateMatrixWorld()}
 // ---- bomber drone ----
 function stepBomber(dt){const d=D,f=clamp(-jy+(K.KeyW?1:0)-(K.KeyS?1:0),-1,1),st=clamp(jx+(K.KeyD?1:0)-(K.KeyA?1:0),-1,1),sy=sin(d.yaw),cy=cos(d.yaw),gy=Hf(d.p.x,d.p.z);
- const vs=d.type=='scout'?12:13;V3.set(-sy*f*vs+cy*st*7,clamp((gy+d.alt-d.p.y)*1.2,-5,5),-cy*f*vs-sy*st*7);d.v.lerp(V3,1-Math.exp(-1.8*dt));d.v.x+=R()*dt*1.5;d.v.z+=R()*dt*1.5;d.p.addScaledVector(d.v,dt);
+ const vs=d.type=='scout'?12:13;V3.set(-sy*f*vs+cy*st*7,clamp((gy+d.alt-d.p.y)*1.2,-5,5),-cy*f*vs-sy*st*7);d.v.lerp(V3,1-Math.exp(-1.8*dt));d.v.x+=R()*dt*1.5;d.v.z+=R()*dt*1.5;{const _ox=d.p.x,_oy=d.p.y,_oz=d.p.z;d.p.addScaledVector(d.v,dt);if(drHitSeg(_ox,_oy,_oz,d.p.x,d.p.y,d.p.z)){d.p.x=_ox;d.p.y=_oy;d.p.z=_oz;killDrone('ДРОН РАЗБИЛСЯ О СТЕНУ')}}
  d.thr=clamp(.35+hyp(d.v.x,d.v.z)/20,0,1);const yr=(d.yaw-d.lyaw)/max(dt,1e-3);d.lyaw=d.yaw;d.roll=damp(d.roll,clamp(-yr*.05-st*.2,-.5,.5),5,dt);
  cam.position.copy(d.p);cam.rotation.set(d.pit,d.yaw,d.roll+sin(d.t*2)*.004,'YXZ');
  const dist=hyp(d.p.x-d.o.x,d.p.z-d.o.z);let sg=clamp(1-(dist-220)/260,0,1);if(P.ewT>0)sg*=.25;d.sig=damp(d.sig,sg,3,dt);d.dist=dist;d.bat=max(0,1-d.t/(d.type=='scout'?300:200));if(d.type=='scout')scoutSpot(dt);
  if((d.sig<.05&&rn()<dt)||d.bat<=0||dist>480)killDrone('СИГНАЛ ПОТЕРЯН')}
 function dropBomb(){const d=D;if(!d||d.dead)return;if(d.bombs<1){msg('Боезапас пуст — верни дрон',1.5);return}d.bombs--;const m=new T.Group();TPL.gren.forEach(p=>m.add(new T.Mesh(p.geo,p.mat)));m.scale.setScalar(1.2);m.position.copy(d.p);m.position.y-=.3;sc.add(m);BOMBS.push({m,p:m.position,v:d.v.clone()});SND.pin()}
-function bombStep(dt){for(let i=BOMBS.length-1;i>=0;i--){const b=BOMBS[i];b.v.y-=9.8*dt;b.p.addScaledVector(b.v,dt);b.m.rotation.x+=dt*3;const gy=Hf(b.p.x,b.p.z);let hit=b.p.y<gy+.1||hitStatic(b.p.x,b.p.y,b.p.z,gy);
+function bombStep(dt){for(let i=BOMBS.length-1;i>=0;i--){const b=BOMBS[i];b.v.y-=9.8*dt;const _ox=b.p.x,_oy=b.p.y,_oz=b.p.z;b.p.addScaledVector(b.v,dt);b.m.rotation.x+=dt*3;const gy=Hf(b.p.x,b.p.z);let hit=b.p.y<gy+.1||drHitSeg(_ox,_oy,_oz,b.p.x,b.p.y,b.p.z);
  if(!hit){for(let q=0;q<2&&!hit;q++){const L=q?AL:EN;for(let j=0;j<L.length;j++){const o=L[j];if(!o.dead&&hyp(o.x-b.p.x,o.z-b.p.z)<(o.t=='tank'?2.6:.8)&&b.p.y<uH(o)+(o.t=='tank'?3:2)){hit=1;break}}}}
  if(!hit&&!D&&hyp(P.x-b.p.x,P.z-b.p.z)<.8&&b.p.y<Hf(P.x,P.z)+2)hit=1;
  if(hit){const p=b.p.clone();sc.remove(b.m);BOMBS.splice(i,1);blast(p,3.5,.7);areaDmg(p,5.5,b.src||'dr',34,1);if(P.veh&&hyp(P.veh.x-p.x,P.veh.z-p.z)<4)dmgVeh(P.veh,90)}}}
@@ -11517,7 +11518,7 @@ function buildSaiga(){const g=new T.Group(),b=new Bld(),G=MAT.gun,PL=MAT.poly;b.
 // ---- enemy bomber drones ----
 function drBomber(q,t,dt){const lead=t===P?.8:0,tx=t.x+(t===P?P.vx*lead:0),tz=t.z+(t===P?P.vz*lead:0),dx=tx-q.p.x,dz=tz-q.p.z,hd=hyp(dx,dz)||.01,gy=Hf(q.p.x,q.p.z);
  if(q.bombs>0){const s=min(12,hd*1.2);V3.set(dx/hd*s,clamp((gy+24-q.p.y)*1.2,-5,5),dz/hd*s)}else V3.set(-dx/hd*14,4,-dz/hd*14);
- V3.x+=sin(q.t*2.1+q.seed)*.8;V3.z+=cos(q.t*1.7+q.seed)*.8;q.vel.lerp(V3,1-Math.exp(-dt*1.8));q.p.addScaledVector(q.vel,dt);q.m.rotation.set(clamp(hyp(q.vel.x,q.vel.z)*.03,0,.5),atan2(q.vel.x,q.vel.z),0,'YXZ');
+ V3.x+=sin(q.t*2.1+q.seed)*.8;V3.z+=cos(q.t*1.7+q.seed)*.8;q.vel.lerp(V3,1-Math.exp(-dt*1.8));{const _ox=q.p.x,_oy=q.p.y,_oz=q.p.z;q.p.addScaledVector(q.vel,dt);if(drHitSeg(_ox,_oy,_oz,q.p.x,q.p.y,q.p.z)){q.p.x=_ox;q.p.y=_oy;q.p.z=_oz;drBoom(q);return}}q.m.rotation.set(clamp(hyp(q.vel.x,q.vel.z)*.03,0,.5),atan2(q.vel.x,q.vel.z),0,'YXZ');
  q.dropT=(q.dropT??3)-dt;if(q.bombs>0&&hd<3.5&&q.dropT<=0){q.bombs--;q.dropT=3.8;const m=new T.Group();TPL.gren.forEach(p=>m.add(new T.Mesh(p.geo,p.mat)));m.scale.setScalar(1.2);m.position.copy(q.p);m.position.y-=.3;sc.add(m);BOMBS.push({m,p:m.position,v:q.vel.clone().multiplyScalar(.5),src:'edr'});if(t===P&&!P.veh)say('Сброс сверху! В укрытие!')}
  if(q.bombs<=0&&hd>180)rmDr(q)}
 // ---- limbs ----
@@ -11820,7 +11821,7 @@ function campStep(dt){if(MODE!=5||over||OBJ.done)return;const M=CAMP[CI];let ok=
  if(ok){OBJ.done=1;SND.radio();say('Задача выполнена, хорошая работа.',1);msg('Задача выполнена!',3);try{localStorage.setItem('minifront4C',max(campUnlocked(),CI+2))}catch(e){}setTimeout(()=>end(4),2200)}}
 // ---- scout drone spotting ----
 let SPT=0;function scoutSpot(dt){if((SPT-=dt)>0)return;SPT=.35;const d=D,fw=V1.set(0,0,-1).applyQuaternion(cam.quaternion),half=cam.fov*PI/360*1.15*max(1,cam.aspect);let n=0;
- for(const o of EN){if(o.dead||o.dummy||inShelter(o))continue;const dx=o.x-d.p.x,dy=uH(o)+1-d.p.y,dz=o.z-d.p.z,L=hyp(dx,dy,dz);if(L>220)continue;if(Math.acos(clamp((dx*fw.x+dy*fw.y+dz*fw.z)/L,-1,1))<half){if(!(o.spot>tG))n++;o.spot=tG+30;if(o.vip&&!o.vipSeen){o.vipSeen=1;msg('Командир обнаружен! Отмечен жёлтым',2.5);SND.radio()}}}
+ for(const o of EN){if(o.dead||o.dummy||inShelter(o))continue;const dx=o.x-d.p.x,dy=uH(o)+1-d.p.y,dz=o.z-d.p.z,L=hyp(dx,dy,dz);if(L>220)continue;if(Math.acos(clamp((dx*fw.x+dy*fw.y+dz*fw.z)/L,-1,1))<half&&losOK(d.p.x,d.p.y,d.p.z,o.x,uH(o)+1,o.z)){if(!(o.spot>tG))n++;o.spot=tG+30;if(o.vip&&!o.vipSeen){o.vipSeen=1;msg('Командир обнаружен! Отмечен жёлтым',2.5);SND.radio()}}}
  if(n)SND.beep(2400)}
 function markStep(){for(const o of EN){const on=!o.dead&&o.spot>tG;if(on&&!o.mk){o.mk=spr(TX.mark,o.vip?new T.Color(3,2.4,.3):new T.Color(3,.3,.2),o.t=='tank'?1.4:.7,0);o.mk.material.depthTest=false;o.mk.position.y=o.t=='tank'?4.5:2.5;o.g.add(o.mk)}if(o.mk)o.mk.visible=on&&!inShelter(o)&&!(P.veh)}}
 // ---- arsenal: attachments, under-barrel launcher ----
