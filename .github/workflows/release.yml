@@ -42,6 +42,7 @@ jobs:
           echo "GAMEVER=$VER" >> "$GITHUB_ENV"
           mkdir -p android/app/src/main/assets
           cp "$SRC" android/app/src/main/assets/index.html
+          cp glbmap.json android/app/src/main/assets/glbmap.json
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o android/app/src/main/assets/three.min.js
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' android/app/src/main/assets/index.html
           curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o android/app/src/main/assets/peerjs.min.js
@@ -75,6 +76,7 @@ jobs:
           if [ -z "$VER" ]; then VER=0.0.0; fi
           echo "GAMEVER=$VER" >> "$GITHUB_ENV"
           cp "$SRC" App/Web/index.html
+          cp glbmap.json App/Web/glbmap.json
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o App/Web/three.min.js
           sed -i '' 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' App/Web/index.html
           curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o App/Web/peerjs.min.js
@@ -221,6 +223,7 @@ jobs:
             dist/MiniFront.apk
             dist/MiniFront.ipa
             dist/update.json
+            glbmap.json
           fail_on_unmatched_files: false
       - name: Commit manifest
         run: |

@@ -4,8 +4,8 @@
    В кэше лежат только мелкие файлы оболочки; игра всегда берётся из сети, а без сети —
    из кэша, если он есть. */
 // 0.60.2: создание сервера из dashboard — кэш v126.
-const CACHE = 'minifront-v141';
-const OLD = ['minifront-v140','minifront-v139','minifront-v138','minifront-v137','minifront-v136','minifront-v135','minifront-v134','minifront-v133','minifront-v132','minifront-v131','minifront-v130','minifront-v129','minifront-v128'];
+const CACHE = 'minifront-v142';
+const OLD = ['minifront-v141','minifront-v140','minifront-v139','minifront-v138','minifront-v137','minifront-v136','minifront-v135','minifront-v134','minifront-v133','minifront-v132','minifront-v131','minifront-v130','minifront-v129','minifront-v128'];
 const SMALL = ['./manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const GAME = ['./', './index.html'];
 
@@ -78,7 +78,7 @@ self.addEventListener('fetch', e => {
       const r = await fetch(req, { cache: 'no-cache' });
       if (r && r.ok) {
         const key = new URL(req.url).pathname;
-        if (SMALL.some(p => key.endsWith(p))) {
+        if (SMALL.some(p => key.endsWith(p)) || key.endsWith('glbmap.json')) {
           caches.open(CACHE).then(c => c.put(req, r.clone())).catch(() => {});
         }
       }

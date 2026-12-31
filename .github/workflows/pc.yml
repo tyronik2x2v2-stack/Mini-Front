@@ -27,7 +27,7 @@ jobs:
           if [ -z "$SRC" ]; then SRC=index.html; fi
           echo "Using game file: $SRC"
           cp "$SRC" pc/index.html
-          for f in sw.js manifest.webmanifest moderation.json market.json accounts.json update.json icon.png icon-192.png icon-512.png; do [ -f "$f" ] && cp "$f" pc/ || true; done
+          for f in sw.js manifest.webmanifest moderation.json market.json accounts.json update.json glbmap.json icon.png icon-192.png icon-512.png; do [ -f "$f" ] && cp "$f" pc/ || true; done
           ls pc
       - name: Install (Electron + builder)
         working-directory: pc

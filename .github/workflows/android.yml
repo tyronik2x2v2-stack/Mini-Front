@@ -32,6 +32,7 @@ jobs:
           echo "GAMEVER=$VER" >> "$GITHUB_ENV"
           mkdir -p android/app/src/main/assets
           cp "$SRC" android/app/src/main/assets/index.html
+          cp glbmap.json android/app/src/main/assets/glbmap.json
           # three.js кладём внутрь приложения, чтобы игра работала без интернета
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o android/app/src/main/assets/three.min.js
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' android/app/src/main/assets/index.html
