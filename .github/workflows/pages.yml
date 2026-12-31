@@ -13,6 +13,7 @@ on:
       - 'icon-192.png'
       - 'icon-512.png'
       - 'update.json'
+      - 'glbmap.json'
       - 'tools/build-yandex.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -47,7 +48,7 @@ jobs:
             sed -i "s/\"version\": *\"[0-9.]*\"/\"version\": \"$VER\"/" update.json || true
           fi
           mkdir -p site
-          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png update.json site/
+          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png update.json glbmap.json site/
           # платформенная сборка для карточки Яндекс Игр: та же игра, но без внешних запросов и с SDK.
           # Нужна как ссылка, чтобы снимать скриншоты прямо с телефона, не собирая zip вручную.
           # архив для Консоли разработчика тоже публикуем: его удобно скачать с телефона

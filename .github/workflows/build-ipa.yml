@@ -26,6 +26,7 @@ jobs:
           if [ -z "$VER" ]; then VER=0.0.0; fi
           echo "GAMEVER=$VER" >> "$GITHUB_ENV"
           cp "$SRC" App/Web/index.html
+          cp glbmap.json App/Web/glbmap.json
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o App/Web/three.min.js
           sed -i '' 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' App/Web/index.html
           curl -fsSL https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js -o App/Web/peerjs.min.js
