@@ -1,0 +1,18 @@
+name: get-map
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git checkout -b map-source
+          curl -fL -o map.glb "https://drive.usercontent.google.com/download?id=1GSgAlAxRg6ri2CtRkcTEoif9f73AyccD&export=download&confirm=t"
+          test "$(head -c 4 map.glb)" = "glTF"
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add map.glb
+          git commit -m "map source"
+          git push -f origin map-source
